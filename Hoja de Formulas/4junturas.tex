@@ -1,0 +1,1111 @@
+\section{Junturas}
+
+% ============= 4.1 JUNTURA PN =================
+\subsection{Juntura PN}
+
+\subsubsection{Juntura PN en equilibrio}
+
+\capequation{Tensión de contacto (Built-in)}
+\vspace{10pt} Barrera de potencial que se genera en equilibrio para compensar la difusión de portadores:
+\begin{equation}
+\boxed{
+    \phi_{bi} = V_{th} \ln\left( \frac{N_A N_D}{n_i^2} \right)
+}
+\label{eq:potencial-built-in}
+\end{equation}
+
+\capequation{Ancho de la zona de carga espacial (SCR)}
+\vspace{10pt} El ancho total de la zona vacía de portadores es:
+\begin{equation}
+\boxed{
+    x_{d0} = x_{n0} + x_{p0} = \sqrt{ \frac{2 \varepsilon_s \phi_{bi}}{q} \left( \frac{1}{N_A} + \frac{1}{N_D} \right) }
+}
+\label{eq:ancho-scr}
+\end{equation}
+
+\hspace{8pt} Los anchos individuales a cada lado de la unión metalúrgica son:
+\begin{equation}
+    x_{n0} = \sqrt{ \frac{2 \varepsilon_s \phi_{bi} N_A}{q N_D (N_A + N_D)} }
+    \label{eq:ancho-n}
+\end{equation}
+\begin{equation}
+    x_{p0} = \sqrt{ \frac{2 \varepsilon_s \phi_{bi} N_D}{q N_A (N_A + N_D)} }
+    \label{eq:ancho-p}
+\end{equation}
+\textit{*Nota:} Se cumple la neutralidad de carga global: $N_A x_{p0} = N_D x_{n0}$. El lado menos dopado se extiende más.
+
+\capequation{Hipótesis de vaciamiento}
+\vspace{10pt} En la zona de carga espacial (SCR) se supone que no hay portadores libres (electrones ni huecos). Solo quedan los iones fijos de las impurezas ionizadas. Esto permite:
+\begin{itemize}
+    \item Despreciar los procesos de generación y recombinación en la SCR.
+    \item Considerar una transición abrupta entre la SCR y las regiones cuasi-neutrales (QNR).
+    \item Calcular analíticamente el campo eléctrico, el potencial y el ancho de la SCR usando solo la densidad de carga de los iones fijos.
+\end{itemize}
+\textit{*Nota:} Esta hipótesis es válida en equilibrio y en polarización, siempre que la corriente no sea demasiado grande (bajo nivel de inyección).
+
+\capequation{Notación: Ancho de la zona de carga espacial}
+\vspace{10pt} 
+\begin{itemize}
+    \item \( x_{d0} \): ancho total de la SCR en \textbf{equilibrio termodinámico} (\( V_A = 0 \)).
+    \item \( x_d \) o \( x_d(V_A) \): ancho total de la SCR cuando hay una \textbf{tensión aplicada} (\( V_A \neq 0 \)).
+\end{itemize}
+\vspace{5pt}
+\textit{*Nota:} En los enunciados, cuando dicen ``el ancho de la zona de vaciamiento en equilibrio termodinámico es \( x_d \)'', se debe interpretar como \( x_{d0} \) para los cálculos.
+
+\capequation{Posición del nivel de Fermi (lejos de la unión)}
+\vspace{10pt} A partir de las ecuaciones de concentración de portadores en equilibrio y la ley de acción de masas, se obtiene la posición del nivel de Fermi respecto al nivel intrínseco $E_{Fi}$:
+\begin{itemize}
+    \item \textbf{Lado N} (material tipo N, $n_0 \approx N_D$):
+    \begin{equation}
+        E_F - E_{Fi_n} = kT \ln\left( \frac{N_D}{n_i} \right)
+        \label{eq:fermi-lado-n}
+    \end{equation}
+    \item \textbf{Lado P} (material tipo P, $p_0 \approx N_A$):
+    \begin{equation}
+        E_F - E_{Fi_p} = -kT \ln\left( \frac{N_A}{n_i} \right)
+        \label{eq:fermi-lado-p}
+    \end{equation}
+\end{itemize}
+\textit{*Nota:} En equilibrio, $E_F$ es constante en todo el material. Lo que varía espacialmente es $E_{Fi}$ (se curva en la SCR). La diferencia total entre $E_{Fi_p}$ y $E_{Fi_n}$ es $q\phi_{bi}$.
+
+\capequation{Posición del $E_F$ respecto de las bandas}
+\begin{itemize}
+    \item \textbf{Lado N} (material tipo N, $n_0 \approx N_D$):
+    \begin{align*}
+        E_F - E_v &= (E_{Fi} - E_v) + (E_F - E_{Fi})\\[4pt]
+                  &= \frac{E_g}{2} + kT \ln{\left( \frac{N_D}{n_i}\right)}
+    \end{align*}
+    \begin{align*}
+        E_c - E_F &= (E_c - E_{Fi}) - (E_F - E_{Fi})\\[4pt]
+                  &= \frac{E_g}{2} - kT \ln{\left( \frac{N_D}{n_i}\right)}
+    \end{align*}
+    
+    \item \textbf{Lado P} (material tipo P, $p_0 \approx N_A$):
+    \begin{align*}
+        E_F - E_v &= (E_{Fi} - E_v) + (E_F - E_{Fi})\\[4pt]
+                  &= \frac{E_g}{2} - kT \ln{\left( \frac{N_A}{n_i}\right)}
+    \end{align*}
+    \begin{align*}
+        E_c - E_F &= (E_c - E_{Fi}) - (E_F - E_{Fi})\\[4pt]
+                  &= \frac{E_g}{2} + kT \ln{\left( \frac{N_A}{n_i}\right)}
+    \end{align*}
+\end{itemize}
+
+\textit{*Nota:} Se usa $E_{Fi} - E_v = E_c - E_{Fi} = E_g/2$ (el nivel intrínseco está en el centro de la banda prohibida). Las expresiones son válidas lejos de la unión metalúrgica (en las QNR), donde el material se comporta como semiconductor uniforme.
+
+\capequation{Campo eléctrico máximo}
+\vspace{10pt} Ocurre en ($x=0$): donde $x_{p0} = x_{n0}$ con $N_A$
+\begin{equation}
+\boxed{
+    |\mathcal{E}_m| = \frac{q N_D x_{n0}}{\varepsilon_s} = \sqrt{ \frac{2 q \phi_{bi}}{\varepsilon_s} \left( \frac{N_A N_D}{N_A + N_D} \right) }
+}
+\label{eq:campo-maximo}
+\end{equation}
+
+\capequation{Función potencial eléctrico}
+\vspace{10pt} Define cómo varía el potencial dentro de la SCR. Se toma como referencia $\phi(x_{ref}) = 0$ donde $n(x_{ref}) = p(x_{ref}) = n_i$. Las tensiones lejos de la unión son:
+\begin{equation}
+    \phi_n = V_{th} \ln \left( \frac{N_D}{n_i} \right) \quad \land \quad \phi_p = -V_{th} \ln \left( \frac{N_A}{n_i} \right)
+    \label{eq:potenciales-lejos}
+\end{equation}
+
+La variación espacial del potencial dentro de la SCR es:
+\begin{equation}
+    \phi(x) = \begin{cases} 
+    \phi_p & x \leq -x_{p0} \\ 
+    \phi_p + \frac{q N_A}{2\varepsilon_s}(x + x_{p0})^2 & -x_{p0} < x \leq 0 \\ 
+    \phi_n - \frac{q N_D}{2\varepsilon_s}(x - x_{n0})^2 & 0 < x \leq x_{n0} \\ 
+    \phi_n & x > x_{n0} 
+    \end{cases}
+    \label{eq:potencial-espacial}
+\end{equation}
+
+\subsubsection{Juntura PN muy asimétrica}
+
+\capequation{Definiciones}
+\vspace{10pt} 
+\begin{itemize}
+    \item \textbf{Juntura P$^+$N:} El lado P está mucho más dopado que el lado N ($N_A \gg N_D$). El lado menos dopado es el N.
+    \item \textbf{Juntura N$^+$P:} El lado N está mucho más dopado que el lado P ($N_D \gg N_A$). El lado menos dopado es el P.
+\end{itemize}
+\textit{*Nota:} En ambos casos, la SCR se extiende casi por completo en el lado menos dopado. El lado más dopado contribuye muy poco al ancho total de la SCR.
+
+\capequation{Juntura P$^+$N (lado menos dopado: N)}
+\vspace{10pt} Se usa el dopaje del lado N ($N_D$) en las ecuaciones de equilibrio:
+\begin{equation}
+    x_{d0} = \sqrt{ \frac{2 \varepsilon_s \phi_{bi}}{q N_D} }
+\label{eq:ancho-pn}
+\end{equation}
+\begin{equation}
+    |\mathcal{E}_m| = \sqrt{ \frac{2 q \phi_{bi} N_D}{\varepsilon_s} } = \frac{q N_D x_{d0}}{\varepsilon_s}
+\label{eq:campo-pn}
+\end{equation}
+\begin{equation}
+    \phi_{bi} = \frac{q N_D x_{d0}^2}{2 \varepsilon_s}
+\label{eq:phibi-pn}
+\end{equation}
+
+\capequation{Juntura N$^+$P (lado menos dopado: P)}
+\vspace{10pt} Se usa el dopaje del lado P ($N_A$) en las ecuaciones de equilibrio:
+\begin{equation}
+    x_{d0} = \sqrt{ \frac{2 \varepsilon_s \phi_{bi}}{q N_A} }
+\label{eq:ancho-np}
+\end{equation}
+\begin{equation}
+    |\mathcal{E}_m| = \sqrt{ \frac{2 q \phi_{bi} N_A}{\varepsilon_s} } = \frac{q N_A x_{d0}}{\varepsilon_s}
+\label{eq:campo-np}
+\end{equation}
+\begin{equation}
+    \phi_{bi} = \frac{q N_A x_{d0}^2}{2 \varepsilon_s}
+\label{eq:phibi-np}
+\end{equation}
+
+\capequation{Regla práctica}
+\vspace{10pt} Siempre se usa el dopaje del lado \textbf{menos dopado} en las ecuaciones aproximadas. El lado más dopado no aparece porque su contribución al ancho de la SCR es despreciable.
+
+\begin{itemize}
+    \item Si el enunciado dice \textbf{P$^+$N}: usás $N_D$ (lado N, menos dopado).
+    \item Si el enunciado dice \textbf{N$^+$P}: usás $N_A$ (lado P, menos dopado).
+\end{itemize}
+
+\vspace{5pt}
+\textit{*Nota:} Para el caso polarizado (\( V_A \neq 0 \)), reemplazar \( \phi_{bi} \) por \( \phi_{bi} - V_A \) y \( x_{d0} \) por \( x_d(V_A) \).
+
+\subsubsection{Capacitancia de juntura}
+
+\capequation{Capacitancia de juntura (o de transición)}
+\vspace{10pt} La juntura PN almacena carga en la zona de carga espacial (SCR). Esta carga varía con la tensión aplicada, generando una capacidad diferencial. Se define como:
+\begin{equation}
+    C_j = \frac{dQ}{dV_a} = \frac{\varepsilon_s A}{x_d(V_a)}
+\label{eq:capacitancia-juntura}
+\end{equation}
+
+\textbf{Dependencia con la tensión}\\
+\vspace{10pt} Reemplazando \(x_d(V_a) = x_{d0} \sqrt{1 - V_a/\phi_{bi}}\) en \eqref{eq:capacitancia-juntura}
+\begin{equation}
+    C_j(V_a) = \frac{C_{j0}}{\sqrt{1 - {V_a}/{\phi_{bi}}}}
+\label{eq:capacitancia-tension}
+\end{equation}
+\hspace{8pt} Donde \(C_{j0}\) es la capacitancia en equilibrio (\(V_a = 0\)):
+\begin{equation}
+    C_{j0} = \frac{\varepsilon_s A}{x_{d0}}
+    \label{eq:capacitancia-equilibrio}
+\end{equation}
+
+\capequation{Gráfico de \(1/C_j^2\) vs \(V_a\)}
+\vspace{10pt} Elevando al cuadrado la ec. \eqref{eq:capacitancia-tension}:
+\begin{equation}
+    \frac{1}{C_j^2} = \frac{1}{C_{j0}^2} \left( 1 - \frac{V_a}{\phi_{bi}} \right) = \frac{1}{C_{j0}^2} - \frac{V_a}{C_{j0}^2 \phi_{bi}}
+\label{eq:inversa-capacitancia}
+\end{equation}
+\hspace{8pt} Esta es una recta de la forma \(y = m x + b\), donde:
+\begin{itemize}
+    \item \(y = 1/C_j^2\)
+    \item \(x = V_a\)
+    \item Pendiente: \(m = -\frac{1}{C_{j0}^2 \phi_{bi}}\)
+    \item Ordenada al origen: \(b = \frac{1}{C_{j0}^2}\)
+\end{itemize}
+
+\capequation{Extracción de parámetros del gráfico}
+\vspace{10pt} A partir de la recta \(1/C_j^2\) vs \(V_a\) se puede obtener:
+\begin{itemize}
+    \item \textbf{Intersección con el eje \(V_a\)} (donde \(1/C_j^2 = 0\)):
+    \begin{equation}
+        V_{int} = \phi_{bi}
+        \label{eq:phi-bi-desde-grafico}
+    \end{equation}
+    \item \textbf{Ordenada al origen}:
+    \begin{equation}
+        b = \frac{1}{C_{j0}^2} \quad \Rightarrow \quad C_{j0} = \frac{1}{\sqrt{b}}
+        \label{eq:cj0-desde-grafico}
+    \end{equation}
+    \item \textbf{Pendiente}:
+    \begin{equation}
+        m = -\frac{1}{C_{j0}^2 \phi_{bi}} = -b \cdot \phi_{bi}
+        \label{eq:pendiente-grafico}
+    \end{equation}
+\end{itemize}
+
+\capequation{Concentración de impurezas a partir del gráfico}
+\vspace{10pt} Si se conoce la pendiente \(m\) y la ordenada al origen \(b\), se puede obtener la concentración del lado menos dopado (para juntura asimétrica):
+\begin{equation}
+    N_{menos} = \frac{2}{q \varepsilon_s A^2} \cdot \frac{1}{m}
+    \label{eq:dopaje-desde-grafico}
+\end{equation}
+\hspace{8pt} O equivalentemente, usando la pendiente de \(1/C_j^2\) vs \(V_a\):
+\begin{equation}
+    \frac{d(1/C_j^2)}{dV_a} = -\frac{2}{q \varepsilon_s A^2 N_{menos}}
+    \label{eq:pendiente-dopaje}
+\end{equation}
+\hspace{8pt} Donde \(N_{menos}\) es el dopaje del lado menos dopado (\(N_A\) o \(N_D\) según corresponda).
+
+\capequation{Capacitancia de difusión (para diodo polarizado en directa)}
+\vspace{10pt} En polarización directa, además de la capacidad de juntura, aparece la capacidad de difusión, asociada al almacenamiento de portadores minoritarios en las QNR:
+\begin{equation}
+    C_d = \frac{dQ_{dif}}{dV_a} = \frac{\tau_t}{V_{th}} I_D
+    \label{eq:capacitancia-difusion}
+\end{equation}
+\hspace{8pt} Donde:
+\begin{itemize}
+    \item \(\tau_t\): Tiempo de tránsito de los portadores minoritarios.
+    \item \(I_D\): Corriente del diodo.
+    \item \(V_{th}\): Tensión térmica.
+\end{itemize}
+\textit{*Nota:} La capacidad de difusión domina en directa, mientras que la capacidad de juntura domina en inversa y en equilibrio.
+
+\subsubsection{Ruptura de la juntura PN}
+
+\capequation{Campo eléctrico crítico}
+\vspace{10pt} El silicio puede tolerar un campo eléctrico máximo antes de que se produzca la ruptura. Este valor es aproximadamente:
+\begin{equation}
+    \mathcal{E}_{crit} \approx 4 \times 10^5 \, \text{V/cm} \quad \text{(para silicio)}
+    \label{eq:campo-critico-si}
+\end{equation}
+\hspace{8pt} \textit{*Nota:} Este valor es un dato que suele dar el enunciado. Para otros materiales (Ge, GaAs), el valor es distinto.
+
+\capequation{Tensión de ruptura (breakdown voltage)}
+\vspace{10pt} La tensión de ruptura \(V_{BD}\) (o \(V_{BR}\)) es la tensión inversa máxima que puede soportar la juntura antes de que el campo eléctrico alcance el valor crítico. Se calcula igualando \( |\mathcal{E}_m(V_a)| = \mathcal{E}_{crit} \) y despejando \( V_a \).
+
+Para una juntura muy asimétrica (P+N o N+P), usando el lado menos dopado \(N_{menos}\):
+\begin{equation}
+\boxed{
+    V_{BD} = \frac{\epsilon_s \mathcal{E}_{crit}^2}{2 q N_{menos}}
+}
+\label{eq:tension-ruptura-asimetrica}
+\end{equation}
+\hspace{8pt} Donde \(N_{menos}\) es el dopaje del lado menos dopado (\(N_A\) o \(N_D\) según corresponda).
+
+Para una juntura simétrica o arbitraria, la expresión general es:
+\begin{equation}
+\boxed{
+    V_{BD} = \frac{\epsilon_s \mathcal{E}_{crit}^2}{2 q} \left( \frac{1}{N_A} + \frac{1}{N_D} \right)
+}
+\label{eq:tension-ruptura-general}
+\end{equation}
+\hspace{8pt} \textit{*Nota:} En la práctica, \(V_{BD}\) se define como el módulo de la tensión inversa, por lo que \(V_{BD} > 0\). La tensión aplicada es \(V_a = -V_{BD}\).
+
+\capequation{Dopaje máximo para una tensión de ruptura dada}
+\vspace{10pt} Si se conoce la tensión de ruptura deseada \(V_{BD}\) y el campo crítico, se puede despejar el dopaje máximo del lado menos dopado (para juntura asimétrica):
+\begin{equation}
+\boxed{
+    N_{menos} = \frac{\epsilon_s \mathcal{E}_{crit}^2}{2 q V_{BD}}
+}
+\label{eq:dopaje-maximo-ruptura}
+\end{equation}
+\hspace{8pt} Para una juntura simétrica (\(N_A = N_D = N\)):
+\begin{equation}
+    N = \frac{\epsilon_s \mathcal{E}_{crit}^2}{q V_{BD}}
+    \label{eq:dopaje-maximo-ruptura-simetrica}
+\end{equation}
+
+\capequation{Relación con el ancho de la SCR en ruptura}
+\vspace{10pt} En el punto de ruptura, el ancho de la SCR es:
+\begin{equation}
+    x_d(V_{BD}) = \frac{2 V_{BD}}{\mathcal{E}_{crit}}
+    \label{eq:ancho-scr-ruptura}
+\end{equation}
+\hspace{8pt} Esta relación es válida para cualquier juntura (simétrica o asimétrica) y se obtiene de la definición de \( \mathcal{E}_m \).
+
+\capequation{Resumen de pasos para resolver ejercicios de ruptura}
+\begin{enumerate}
+    \item Identificar el tipo de juntura (simétrica o asimétrica).
+    \item Usar la ecuación del campo máximo con polarización: \( |\mathcal{E}_m(V_a)| = |\mathcal{E}_m(0)| \sqrt{1 - V_a/\phi_{bi}} \).
+    \item Igualar \( |\mathcal{E}_m(V_a)| = \mathcal{E}_{crit} \) y despejar \( V_a \) (que será \( -V_{BD} \)).
+    \item Si se conoce \(V_{BD}\), despejar el dopaje \(N_{menos}\) usando la ec. \eqref{eq:dopaje-maximo-ruptura}.
+\end{enumerate}
+
+% ============= 4.2 DIODO PN =================
+\subsection{Diodo PN}
+
+\subsubsection{Juntura PN polarizada externamente}
+
+\capequation{Tensión aplicada y barrera de potencial}
+\vspace{10pt} Al aplicar una tensión externa $V_A$, la barrera de potencial se modifica. Todas las ecuaciones de la juntura en equilibrio se generalizan reemplazando $\phi_{bi}$ por $\phi_{bi} - V_A$:
+\begin{itemize}
+    \item \textbf{Polarización directa} ($V_A > 0$): la barrera se reduce. El borne positivo se conecta al lado P.
+    \item \textbf{Polarización inversa} ($V_A < 0$): la barrera aumenta. El borne positivo se conecta al lado N.
+\end{itemize}
+
+\capequation{Ancho de la zona de carga espacial con polarización}
+\vspace{10pt} Al aplicar una tensión $V_A$, la barrera de potencial pasa de $\phi_{bi}$ a $\phi_{bi} - V_A$. Los anchos individuales de la SCR se generalizan como:
+\begin{equation}
+    x_n(V_A) = \sqrt{\frac{2\varepsilon_s(\phi_{bi} - V_A)N_A}{q(N_A + N_D)N_D}} = x_{n_0}\sqrt{1 - \frac{V_A}{\phi_{bi}}}
+    \label{eq:ancho-n-polarizado}
+\end{equation}
+\begin{equation}
+    x_p(V_A) = \sqrt{\frac{2\varepsilon_s(\phi_{bi} - V_A)N_D}{q(N_A + N_D)N_A}} = x_{p_0}\sqrt{1 - \frac{V_A}{\phi_{bi}}}
+    \label{eq:ancho-p-polarizado}
+\end{equation}
+\hspace{8pt} Por lo tanto, el ancho total de la SCR es:
+\begin{equation}
+\boxed{
+    x_d(V_A) = x_n(V_A) + x_p(V_A) = x_{d0}\sqrt{1 - \frac{V_A}{\phi_{bi}}}
+}
+\label{eq:ancho-scr-polarizado}
+\end{equation}
+
+\capequation{Campo eléctrico máximo con polarización}
+\vspace{10pt} El campo eléctrico máximo en la unión metalúrgica también se modifica con la tensión aplicada:
+\begin{align}
+    |\mathcal{E}_m(V_A)| &= \sqrt{\frac{2q(\phi_{bi} - V_A)N_AN_D}{\varepsilon_s(N_A + N_D)}}\\
+    &= |\mathcal{E}_m(0)|\sqrt{1 - \frac{V_A}{\phi_{bi}}}
+    \label{eq:campo-maximo-polarizado}
+\end{align}
+\hspace{8pt} Donde $x_{d0}$ y $|\mathcal{E}_m(0)|$ son el ancho y el campo máximo en equilibrio (ecs. \eqref{eq:ancho-scr} y \eqref{eq:campo-maximo}).
+
+\capequation{Densidad de corriente de saturación inversa}
+\vspace{10pt} Para un diodo corto (QNR más cortas que la longitud de difusión), la densidad de corriente de saturación es:
+\begin{equation}
+\boxed{
+    J_s = q n_i^2 \left( \frac{1}{N_A} \frac{D_{n_p}}{W_p - x_p} + \frac{1}{N_D} \frac{D_{p_n}}{W_n - x_n} \right)
+}
+\label{eq:corriente-saturacion}
+\end{equation}
+\hspace{8pt} Donde $D_{n_p}$ y $D_{p_n}$ son los coeficientes de difusión de los portadores minoritarios, y $W_p - x_p$ y $W_n - x_n$ son los anchos de las zonas cuasi-neutrales (QNR).
+
+\capequation{Densidad de corriente de saturación inversa para diodo largo}
+\vspace{6pt} Si ambas regiones cuasi-neutras son mucho más anchas que las longitudes de difusión, $W_p-x_p\gg L_n$ y $W_n-x_n\gg L_p$, los perfiles de minoritarios son exponenciales y:
+\begin{equation}
+    \boxed{
+        J_s=q n_i^2\left(\frac{D_{n_p}}{N_A L_n}+\frac{D_{p_n}}{N_D L_p}\right)
+    }
+\end{equation}
+\hspace{8pt} $L_n=\sqrt{D_{n_p}\tau_{n0}}$ y $L_p=\sqrt{D_{p_n}\tau_{p0}}$. Comparar con el diodo corto anterior, donde $J_s$ depende de los anchos neutros $W_p-x_p$ y $W_n-x_n$; ambas expresiones dan $J_s$ en A/cm$^2$.
+
+\capequation{Ecuación del diodo ideal}
+\vspace{10pt} La densidad de corriente total en la juntura PN está dada por:
+\begin{equation}
+\boxed{
+    J = J_s \left[ \exp\left( \frac{V_A}{V_{th}} \right) - 1 \right]
+}
+\label{eq:diodo-ideal}
+\end{equation}
+\hspace{8pt} Donde $V_{th} = \frac{kT}{q}$ es la tensión térmica.
+
+\begin{itemize}
+    \item \textbf{En directa} ($V_A > 0$): el término exponencial domina y la corriente crece exponencialmente.
+    \item \textbf{En inversa} ($V_A < 0$): el término exponencial tiende a cero y $J = -J_s$ (corriente pequeña y constante).
+\end{itemize}
+
+\capequation{Generación y recombinación SRH en la SCR}
+\vspace{6pt} Al incluir recombinación SRH (relajando la hipótesis ideal que la desprecia), para trampas aproximadamente en mitad de banda y tiempos iguales $\tau_{n0}=\tau_{p0}=\tau_0$, la componente SRH en la zona de carga espacial es:
+\begin{equation}
+    \begin{aligned}
+        |J_{gen}|&\approx\frac{q n_i x_d(V_A)}{2\tau_0}, && V_A<0,\\
+        J_{rec}&\approx\frac{q n_i x_d(V_A)}{2\tau_0}
+        \exp\left(\frac{V_A}{2V_{th}}\right), && V_A>0.
+    \end{aligned}
+\end{equation}
+\hspace{8pt} El primer término es la magnitud de la corriente de generación inversa; el segundo es la corriente de recombinación directa (idealidad $m=2$, a baja tensión). Para incluir la corriente neta alrededor del equilibrio se usa $J_{SRH}\approx J_0[\exp(V_A/(2V_{th}))-1]$, con $J_0=q n_i x_d/(2\tau_0)$. Las densidades resultan en A/cm$^2$.
+
+\capequation{Variación espacial de los cuasi-niveles de Fermi}
+\vspace{10pt} En la SCR, los cuasi-niveles de Fermi son aproximadamente constantes:
+\begin{equation}
+    E_{f_n}(x) - E_{f_p}(x) = qV_A
+\end{equation}
+\hspace{8pt} En las QNR, el cuasi-nivel de Fermi de los mayoritarios es constante, mientras que el de los minoritarios varía monótonamente (creciente en directa, decreciente en inversa).
+
+\capequation{Concentración de portadores minoritarios en los bordes de la SCR}
+\vspace{10pt} Bajo la hipótesis de bajo nivel de inyección y usando la relación de Boltzmann, las concentraciones de minoritarios en los bordes de la SCR (en \(x = -x_p\) y \(x = x_n\)) se modifican con la tensión aplicada \(V_A\):
+
+\begin{itemize}
+    \item \textbf{Electrones minoritarios en el lado P} (borde en \(x = -x_p\)):
+    \begin{equation}
+        n_p(-x_p) = n_{p0} \exp\left( \frac{V_A}{V_{th}} \right) = \frac{n_i^2}{N_A} \exp\left( \frac{V_A}{V_{th}} \right)
+        \label{eq:minoritarios-n-p}
+    \end{equation}
+    
+    \item \textbf{Huecos minoritarios en el lado N} (borde en \(x = x_n\)):
+    \begin{equation}
+        p_n(x_n) = p_{n0} \exp\left( \frac{V_A}{V_{th}} \right) = \frac{n_i^2}{N_D} \exp\left( \frac{V_A}{V_{th}} \right)
+        \label{eq:minoritarios-p-n}
+    \end{equation}
+\end{itemize}
+\hspace{8pt} Donde \(n_{p0} = n_i^2/N_A\) y \(p_{n0} = n_i^2/N_D\) son las concentraciones de minoritarios en equilibrio.
+
+\capequation{Exceso de portadores minoritarios}
+\vspace{10pt} Se define el exceso de portadores como:
+\begin{equation}
+    \delta n_p = n_p - n_{p0} \quad \land \quad \delta p_n = p_n - p_{n0}
+\end{equation}
+\hspace{8pt} En los bordes de la SCR:
+\begin{equation}
+    \delta n_p(-x_p) = \frac{n_i^2}{N_A} \left[ \exp\left( \frac{V_A}{V_{th}} \right) - 1 \right]
+    \label{eq:exceso-n-p}
+\end{equation}
+\begin{equation}
+    \delta p_n(x_n) = \frac{n_i^2}{N_D} \left[ \exp\left( \frac{V_A}{V_{th}} \right) - 1 \right]
+    \label{eq:exceso-p-n}
+\end{equation}
+
+\capequation{Densidad de corriente de difusión de minoritarios}
+\vspace{10pt} En las QNR, el campo eléctrico es despreciable (\(\mathcal{E} \approx 0\)), por lo que la corriente de minoritarios es puramente de difusión. Para un diodo corto (perfil lineal de portadores), las densidades de corriente son:
+
+\begin{itemize}
+    \item \textbf{Corriente de electrones} (en el lado P):
+    \begin{equation}
+        J_n = q D_{n_p} \frac{d n_p}{dx} = \frac{q D_{n_p} n_i^2}{N_A (W_p - x_p)} \left[ \exp\left( \frac{V_A}{V_{th}} \right) - 1 \right]
+        \label{eq:corriente-difusion-n}
+    \end{equation}
+    
+    \item \textbf{Corriente de huecos} (en el lado N):
+    \begin{equation}
+        J_p = q D_{p_n} \frac{d p_n}{dx} = \frac{q D_{p_n} n_i^2}{N_D (W_n - x_n)} \left[ \exp\left( \frac{V_A}{V_{th}} \right) - 1 \right]
+        \label{eq:corriente-difusion-p}
+    \end{equation}
+\end{itemize}
+
+\capequation{Corriente total y densidad de corriente de saturación}
+\vspace{10pt} La densidad de corriente total es la suma de las componentes de electrones y huecos:
+\begin{equation}
+    J = J_n + J_p = J_s \left[ \exp\left( \frac{V_A}{V_{th}} \right) - 1 \right]
+\end{equation}
+\hspace{8pt} Donde \(J_s\) (ec. \eqref{eq:corriente-saturacion}) se puede reescribir como:
+\begin{equation}
+    J_s = \frac{q D_{n_p} n_i^2}{N_A (W_p - x_p)} + \frac{q D_{p_n} n_i^2}{N_D (W_n - x_n)}
+    \label{eq:js-desglosada}
+\end{equation}
+
+\capequation{Corriente total (con área)}
+\vspace{10pt} La corriente total \(I\) se obtiene multiplicando la densidad de corriente por el área \(A\) de la juntura:
+\begin{equation}
+\boxed{
+    I = J \cdot A = I_s \left[ \exp\left( \frac{V_A}{V_{th}} \right) - 1 \right]
+}
+\label{eq:corriente-total}
+\end{equation}
+\hspace{8pt} Donde \(I_s = J_s \cdot A\) es la corriente de saturación inversa.
+
+% ============= JUNTURA METAL-SEMICONDUCTOR =================
+\subsection{Juntura Metal-Semiconductor}
+
+\subsubsection{Juntura Schottky en equilibrio}
+
+\capequation{Función trabajo del metal}
+\vspace{10pt} Energía necesaria para extraer un electrón desde el nivel de Fermi del metal hasta el nivel de vacío:
+\begin{equation}
+\boxed{
+    q\phi_M = E_0 - E_{Fm}
+}
+\label{eq:funcion-trabajo-metal}
+\end{equation}
+
+\capequation{Afinidad electrónica del semiconductor}
+\vspace{10pt} Diferencia de energía entre el nivel de vacío y el borde inferior de la banda de conducción:
+\begin{equation}
+\boxed{
+    q\chi = E_0 - E_C
+}
+\label{eq:afinidad-electronica}
+\end{equation}
+
+\capequation{Altura de la barrera Schottky}
+\vspace{10pt} Para una juntura metal-semiconductor tipo N ideal, la altura de la barrera de potencial es:
+\begin{equation}
+\boxed{
+    \phi_{B0} = \phi_M - \chi
+}
+\label{eq:barrera-schottky}
+\end{equation}
+\textit{*Nota:} La altura de barrera ideal depende de la función trabajo del metal y de la afinidad electrónica del semiconductor. El subíndice 0 indica que no se considera el efecto de reducción por fuerza imagen.
+
+\capequation{Potencial térmico}
+\vspace{10pt} Se define como:
+\begin{equation}
+\boxed{
+    V_{th} = \frac{kT}{q}
+}
+\label{eq:potencial-termico}
+\end{equation}
+\textit{*Nota:} A $T=300\,K$, $V_{th}\approx 0,02585\,V$.
+
+\capequation{Posición del nivel de Fermi en el semiconductor tipo N}
+\vspace{10pt} La diferencia de energía entre el borde de la banda de conducción y el nivel de Fermi es:
+\begin{equation}
+\boxed{
+    q\phi_n = E_C - E_F
+}
+\label{eq:potencial-phi-n}
+\end{equation}
+
+Para un semiconductor no degenerado:
+\begin{equation}
+\boxed{
+    \phi_n = V_{th}\ln\left(\frac{N_C}{N_D}\right)
+}
+\label{eq:phi-n}
+\end{equation}
+
+\capequation{Tensión de contacto (Built-in)}
+\vspace{10pt} Diferencia de potencial que se genera en equilibrio termodinámico debido a la formación de la juntura:
+\begin{equation}
+\boxed{
+    \phi_{bi} = \phi_{B0} - \phi_n
+}
+\label{eq:built-in-schottky}
+\end{equation}
+
+\textit{*Nota:} La tensión de built-in representa la caída de potencial en la región de carga espacial. La altura de barrera $\phi_{B0}$ no debe confundirse con $\phi_{bi}$.
+
+\capequation{Aproximación de vaciamiento}
+\vspace{10pt} En la región de carga espacial (SCR) se supone que no hay portadores libres. Solo quedan los iones fijos de las impurezas donoras ionizadas. La densidad de carga es:
+\begin{equation}
+\rho(x) =
+\begin{cases}
+qN_D & 0 < x \leq x_{d0}\\
+0 & \text{en el resto}
+\end{cases}
+\label{eq:carga-schottky}
+\end{equation}
+
+\textit{*Nota:} La región de carga espacial se encuentra únicamente del lado del semiconductor. El metal no soporta carga en volumen.
+
+\capequation{Ancho de la zona de carga espacial (SCR)}
+\vspace{10pt} En equilibrio termodinámico, el ancho de la región de vaciamiento es:
+\begin{equation}
+\boxed{
+    x_{d0} = \sqrt{\frac{2\varepsilon_s\phi_{bi}}{qN_D}}
+}
+\label{eq:ancho-scr-schottky}
+\end{equation}
+
+\capequation{Campo eléctrico máximo}
+\vspace{10pt} Ocurre en la interfaz metal-semiconductor ($x=0$):
+\begin{equation}
+\boxed{
+    |\mathcal{E}_{max0}| = \frac{qN_D x_{d0}}{\varepsilon_s}
+    = \sqrt{\frac{2qN_D\phi_{bi}}{\varepsilon_s}}
+}
+\label{eq:campo-maximo-schottky}
+\end{equation}
+
+\capequation{Permitividad del semiconductor}
+\vspace{10pt} La permitividad absoluta se obtiene a partir de la permitividad relativa:
+\begin{equation}
+\boxed{
+    \varepsilon_s = \varepsilon_r\varepsilon_0
+}
+\label{eq:permitividad-semiconductor}
+\end{equation}
+
+
+\subsubsection{Juntura Schottky polarizada externamente}
+
+\capequation{Tensión aplicada y caída de potencial}
+\vspace{10pt} Al aplicar una tensión externa $V_a$, la caída de potencial en la región de carga espacial pasa a ser:
+\begin{equation}
+\boxed{
+    \phi_{bi} - V_a
+}
+\label{eq:potencial-polarizado}
+\end{equation}
+
+\textit{*Nota:} $V_a>0$ corresponde a polarización directa (borne positivo en el metal), mientras que $V_a<0$ corresponde a polarización inversa.
+
+\capequation{Ancho de la zona de carga espacial (SCR)}
+\vspace{10pt} Para una juntura polarizada externamente:
+\begin{equation}
+\boxed{
+    x_d = \sqrt{\frac{2\varepsilon_s(\phi_{bi}-V_a)}{qN_D}}
+}
+\label{eq:ancho-scr-polarizado}
+\end{equation}
+
+También puede expresarse en función del ancho en equilibrio:
+\begin{equation}
+    x_d = x_{d0}\sqrt{1-\frac{V_a}{\phi_{bi}}}
+\label{eq:ancho-scr-relacion}
+\end{equation}
+
+\capequation{Campo eléctrico máximo}
+\vspace{10pt} El campo eléctrico máximo en la interfaz metal-semiconductor es:
+\begin{equation}
+\boxed{
+    |\mathcal{E}_{max}| = \frac{qN_D x_d}{\varepsilon_s}
+}
+\label{eq:campo-maximo-polarizado}
+\end{equation}
+
+También puede expresarse en función del campo en equilibrio:
+\begin{equation}
+    |\mathcal{E}_{max}| =
+    |\mathcal{E}_{max0}|
+    \sqrt{1-\frac{V_a}{\phi_{bi}}}
+\label{eq:campo-maximo-relacion}
+\end{equation}
+
+\textit{*Nota:} En polarización directa ($V_a>0$), disminuyen el ancho de la SCR y el campo máximo. En polarización inversa ($V_a<0$), ambas magnitudes aumentan.
+
+
+\subsubsection{Capacitancia de juntura}
+
+\capequation{Capacitancia por unidad de área}
+\vspace{10pt} La capacitancia de juntura por unidad de área se obtiene derivando la carga de la región de vaciamiento respecto de la tensión aplicada:
+\begin{equation}
+\boxed{
+    C' = \frac{d(qN_Dx_d)}{dV_a}
+    = \frac{\varepsilon_s}{x_d}
+}
+\label{eq:capacitancia-schottky}
+\end{equation}
+
+Reemplazando el ancho de la SCR:
+\begin{equation}
+\boxed{
+    C' = \sqrt{
+        \frac{qN_D\varepsilon_s}
+        {2(\phi_{bi}-V_a)}
+    }
+}
+\label{eq:capacitancia-schottky-polarizada}
+\end{equation}
+
+\capequation{Capacitancia en equilibrio}
+\vspace{10pt} Para $V_a=0$:
+\begin{equation}
+    C'_0 = \sqrt{
+        \frac{qN_D\varepsilon_s}
+        {2\phi_{bi}}
+    }
+\label{eq:capacitancia-equilibrio}
+\end{equation}
+
+\capequation{Relación entre capacitancia y tensión aplicada}
+\vspace{10pt} Elevando al cuadrado e invirtiendo la ecuación de capacitancia:
+\begin{equation}
+\boxed{
+    \frac{1}{C'^2} =
+    -\frac{2}{qN_D\varepsilon_s}
+    (V_a-\phi_{bi})
+}
+\label{eq:capacitancia-inversa}
+\end{equation}
+
+\textit{*Nota:} La representación de $1/C'^2$ en función de $V_a$ es una recta. A partir de su pendiente $m$ y ordenada al origen $b$ se pueden obtener:
+\begin{equation}
+    \phi_{bi} = -\frac{b}{m}
+    \label{eq:built-in-capacitancia}
+\end{equation}
+\begin{equation}
+    N_D = -\frac{2}{q\varepsilon_s m}
+    \label{eq:dopaje-capacitancia}
+\end{equation}
+
+Una vez obtenido $N_D$, se calcula:
+\begin{equation}
+    \phi_n = V_{th}\ln\left(\frac{N_C}{N_D}\right)
+\end{equation}
+\begin{equation}
+    \boxed{
+        \phi_{B0} = \phi_{bi}+\phi_n
+    }
+    \label{eq:barrera-desde-capacitancia}
+\end{equation}
+
+
+\subsubsection{Reducción de barrera por efecto fuerza imagen}
+
+\capequation{Fuerza de imagen}
+\vspace{10pt} Un electrón situado a una distancia $x$ de la superficie del metal experimenta una fuerza atractiva debida a su carga imagen. Para un medio dieléctrico de permitividad $\varepsilon_s$:
+\begin{equation}
+    F_{img} = -\frac{q^2}{16\pi\varepsilon_s x^2}
+\label{eq:fuerza-imagen}
+\end{equation}
+
+\capequation{Energía potencial total}
+\vspace{10pt} Al aplicar un campo eléctrico uniforme $\mathcal{E}_0$, la energía potencial del electrón resulta:
+\begin{equation}
+    E(x) = -\frac{q^2}{16\pi\varepsilon_s x}
+    -q|\mathcal{E}_0|x
+\label{eq:energia-fuerza-imagen}
+\end{equation}
+
+\capequation{Posición del máximo de energía}
+\vspace{10pt} La posición donde la energía potencial alcanza su máximo es:
+\begin{equation}
+    x_m = \sqrt{\frac{q}{16\pi\varepsilon_s|\mathcal{E}_{max}|}}
+\label{eq:posicion-maximo-imagen}
+\end{equation}
+
+\capequation{Reducción de la altura de barrera}
+\vspace{10pt} La reducción de la barrera Schottky debido al efecto fuerza imagen es:
+\begin{equation}
+\boxed{
+    \Delta\phi =
+    \sqrt{\frac{q|\mathcal{E}_{max}|}{4\pi\varepsilon_s}}
+}
+\label{eq:reduccion-barrera}
+\end{equation}
+
+\textit{*Nota:} La reducción de barrera depende del campo eléctrico máximo y, por lo tanto, de la tensión aplicada y de la concentración de impurezas.
+
+\capequation{Campo eléctrico y reducción de barrera en equilibrio}
+\vspace{10pt} Para $V_a=0$:
+\begin{equation}
+    \Delta\phi_0 =
+    \sqrt{\frac{q|\mathcal{E}_{max0}|}{4\pi\varepsilon_s}}
+\label{eq:reduccion-barrera-equilibrio}
+\end{equation}
+
+\capequation{Condición para una reducción porcentual de barrera}
+\vspace{10pt} Si se desea que la reducción sea un porcentaje determinado de la altura original de barrera:
+\begin{equation}
+\boxed{
+    \Delta\phi = \alpha\phi_{B0}
+}
+\label{eq:reduccion-porcentual}
+\end{equation}
+
+Por ejemplo, para una reducción del $5\%$:
+\begin{equation}
+    \Delta\phi = 0,05\phi_{B0}
+\end{equation}
+
+El campo eléctrico necesario para producir dicha reducción se obtiene despejando la ecuación de fuerza imagen:
+\begin{equation}
+\boxed{
+    |\mathcal{E}_{max}| =
+    \frac{4\pi\varepsilon_s}{q}(\Delta\phi)^2
+}
+\label{eq:campo-reduccion}
+\end{equation}
+
+Luego, se obtiene el ancho de la SCR:
+\begin{equation}
+\boxed{
+    x_d = \frac{\varepsilon_s|\mathcal{E}_{max}|}{qN_D}
+}
+\label{eq:ancho-desde-campo}
+\end{equation}
+
+Finalmente, utilizando la ecuación de polarización:
+\begin{equation}
+\boxed{
+    V_a = \phi_{bi} -
+    \frac{qN_Dx_d^2}{2\varepsilon_s}
+}
+\label{eq:tension-desde-ancho}
+\end{equation}
+
+\textit{*Nota:} Si el resultado corresponde a polarización inversa, la tensión reversa se expresa como $V_R=-V_a$.
+
+
+\subsubsection{Estados superficiales}
+
+\capequation{Altura de barrera sin estados de interfaz}
+\vspace{10pt} Para una juntura Schottky ideal:
+\begin{equation}
+    \phi_{B0} = \phi_M-\chi
+\label{eq:barrera-sin-estados}
+\end{equation}
+
+\capequation{Densidad de carga en la región de vaciamiento}
+\vspace{10pt} La carga por unidad de área en la SCR es:
+\begin{equation}
+\boxed{
+    Q'_{sc} = qN_Dx_d
+    = \sqrt{2qN_D\varepsilon_s(\phi_B-\phi_n)}
+}
+\label{eq:carga-scr-interfaz}
+\end{equation}
+
+\capequation{Densidad de carga en los estados superficiales}
+\vspace{10pt} Considerando estados superficiales aceptores:
+\begin{equation}
+\boxed{
+    Q'_{ss} = -qD_{it}(E_g-q\phi_0-q\phi_B)
+}
+\label{eq:carga-estados-superficiales}
+\end{equation}
+
+\capequation{Carga total en el semiconductor}
+\vspace{10pt} La carga total del semiconductor es la suma de las cargas de la SCR y de los estados superficiales:
+\begin{equation}
+\boxed{
+    Q'_{SC} = Q'_{sc}+Q'_{ss}
+}
+\label{eq:carga-total-semiconductor}
+\end{equation}
+
+\capequation{Carga en el metal}
+\vspace{10pt} Por conservación de carga:
+\begin{equation}
+\boxed{
+    Q'_M = -(Q'_{ss}+Q'_{sc})
+}
+\label{eq:carga-metal}
+\end{equation}
+
+\capequation{Campo eléctrico en la capa dieléctrica}
+\vspace{10pt} Aplicando la ley de Gauss:
+\begin{equation}
+\boxed{
+    |\mathcal{E}_{ox}| = \frac{|Q'_M|}{\varepsilon_{ox}}
+}
+\label{eq:campo-ox}
+\end{equation}
+
+\capequation{Diferencia de potencial en la capa dieléctrica}
+\vspace{10pt} Para una capa dieléctrica de espesor $\delta$:
+\begin{equation}
+\boxed{
+    \Delta V_{ox} =
+    -\frac{Q'_M\delta}{\varepsilon_{ox}}
+}
+\label{eq:potencial-ox}
+\end{equation}
+
+\capequation{Relación de potenciales en la interfaz}
+\vspace{10pt} A partir del diagrama de bandas:
+\begin{equation}
+    \Delta V_{ox} = \phi_M-(\chi+\phi_B)
+\label{eq:potencial-interfaz}
+\end{equation}
+
+\capequation{Altura de barrera contemplando estados superficiales}
+\vspace{10pt} Despreciando el primer término de la ecuación de potencial de la capa dieléctrica, bajo la hipótesis $N_D\ll N_C$, se obtiene:
+\begin{equation}
+\boxed{
+    \phi_B =
+    c_2(\phi_M-\chi)
+    +(1-c_2)\left(\frac{E_g}{q}-\phi_0\right)
+}
+\label{eq:barrera-estados}
+\end{equation}
+
+Donde:
+\begin{equation}
+\boxed{
+    c_2 = \frac{\varepsilon_{ox}}
+    {\varepsilon_{ox}+q^2\delta D_{it}}
+}
+\label{eq:coeficiente-c2}
+\end{equation}
+
+También puede expresarse como:
+\begin{equation}
+\boxed{
+    \phi_B = c_2\phi_M+c_3
+}
+\label{eq:barrera-lineal-estados}
+\end{equation}
+
+Con:
+\begin{equation}
+    c_3 =
+    (1-c_2)\left(\frac{E_g}{q}-\phi_0\right)
+    -c_2\chi
+\label{eq:coeficiente-c3}
+\end{equation}
+
+\textit{*Nota:} Para el ejercicio 28 se utiliza esta expresión para calcular la altura de barrera con estados superficiales. Se debe mantener un sistema de unidades coherente, especialmente al utilizar $D_{it}$, $q$, $\delta$ y las permitividades.
+
+
+\subsubsection{Transporte de corriente: emisión termoiónica}
+
+\capequation{Constante efectiva de Richardson}
+\vspace{10pt} La constante efectiva de Richardson para electrones es:
+\begin{equation}
+\boxed{
+    A^* = \frac{4\pi q m_n^* k^2}{h^3}
+}
+\label{eq:richardson}
+\end{equation}
+
+Donde:
+\begin{itemize}
+    \item $m_n^*$: masa efectiva de los electrones.
+    \item $k$: constante de Boltzmann.
+    \item $h$: constante de Planck.
+    \item $q$: carga elemental.
+\end{itemize}
+
+\capequation{Densidad de corriente de saturación inversa}
+\vspace{10pt} La densidad de corriente de saturación inversa del diodo Schottky ideal es:
+\begin{equation}
+\boxed{
+    J_{sT} = A^*T^2
+    \exp\left(-\frac{\phi_B}{V_{th}}\right)
+}
+\label{eq:js-schottky}
+\end{equation}
+
+\textit{*Nota:} En esta expresión, $\phi_B$ debe expresarse en voltios. Si se considera el efecto fuerza imagen, se utiliza la barrera reducida $\phi_B-\Delta\phi$.
+
+\capequation{Densidad de corriente del diodo Schottky}
+\vspace{10pt} La ecuación del diodo Schottky ideal es:
+\begin{equation}
+\boxed{
+    J = J_{sT}
+    \left[
+        \exp\left(\frac{V_a}{V_{th}}\right)-1
+    \right]
+}
+\label{eq:corriente-schottky}
+\end{equation}
+
+\capequation{Corriente total del diodo}
+\vspace{10pt} La corriente total se obtiene multiplicando la densidad de corriente por el área transversal:
+\begin{equation}
+\boxed{
+    I = JA
+}
+\label{eq:corriente-total-schottky}
+\end{equation}
+
+\capequation{Tensión aplicada para obtener una corriente determinada}
+\vspace{10pt} Despejando la ecuación del diodo Schottky:
+\begin{equation}
+\boxed{
+    V_a = V_{th}
+    \ln\left(\frac{I}{AJ_{sT}}+1\right)
+}
+\label{eq:tension-corriente-schottky}
+\end{equation}
+
+\textit{*Nota:} Para obtener la tensión necesaria para una corriente determinada, primero se calcula $J_{sT}$ y luego se utiliza esta expresión. Para el ejercicio 29 se desprecia el efecto fuerza imagen.
+
+
+\subsubsection{Comparación entre diodo PN y diodo Schottky}
+
+\capequation{Ecuación de corriente del diodo PN}
+\vspace{10pt} La ecuación ideal del diodo PN es:
+\begin{equation}
+    J_{PN} = J_s
+    \left[
+        \exp\left(\frac{V_a}{V_{th}}\right)-1
+    \right]
+\label{eq:corriente-pn}
+\end{equation}
+
+\capequation{Corriente total del diodo PN}
+\vspace{10pt} La corriente total se obtiene multiplicando la densidad de corriente por el área:
+\begin{equation}
+    I_{PN} = J_{PN}A
+\label{eq:corriente-total-pn}
+\end{equation}
+
+\capequation{Tensión aplicada para obtener una corriente determinada}
+\vspace{10pt} Despejando la ecuación del diodo PN:
+\begin{equation}
+\boxed{
+    V_a = V_{th}
+    \ln\left(\frac{I}{AJ_s}+1\right)
+}
+\label{eq:tension-corriente-pn}
+\end{equation}
+
+\textit{*Nota:} Para comparar ambos dispositivos se utilizan sus respectivas densidades de corriente de saturación inversa, $J_s$ para el diodo PN y $J_{sT}$ para el Schottky. En general, $J_{sT}\gg J_s$.
+
+\capequation{Representación semilogarítmica}
+\vspace{10pt} Para corrientes directas suficientemente mayores que la corriente de saturación:
+\begin{equation}
+    I \gg AJ_s
+\end{equation}
+
+La ecuación de corriente puede aproximarse por:
+\begin{equation}
+    \log_{10}(I) =
+    \log_{10}(AJ_s)
+    +\frac{V_a}{2,303V_{th}}
+\label{eq:semilog-diodo}
+\end{equation}
+
+La pendiente de la representación de tensión en función del logaritmo de la corriente es:
+\begin{equation}
+    \frac{dV_a}{d(\log_{10} I)}
+    = 2,303V_{th}
+\label{eq:pendiente-semilog}
+\end{equation}
+
+\textit{*Nota:} Para el ejercicio 30 se utiliza la misma expresión para ambos diodos, reemplazando la densidad de corriente de saturación correspondiente a cada uno.
+
+\subsection{Juntura Óhmica}
+\capequation{Resistencia específica de contacto}
+\vspace{10pt}
+Se define como la inversa de la derivada de la densidad de corriente respecto de la tensión, evaluada en \(V_a=0\):
+\begin{equation}
+\boxed{
+    R_c = \left. \left( \frac{\partial J}{\partial V_a} \right)^{-1} \right|_{V_a=0}
+}
+\label{eq:resistencia-contacto}
+\end{equation}
+
+\capequation{Resistencia específica de contacto (emisión termoiónica)}
+\vspace{10pt}
+Aplicando la ecuación del diodo Schottky ideal:
+\begin{equation}
+\boxed{
+    R_c = \frac{V_{th}}{A^* T^2}
+    \exp\left(\frac{\phi_B}{V_{th}}\right)
+}
+\label{eq:resistencia-contacto-termoionica}
+\end{equation}
+
+\textit{*Nota:} \(\phi_B\) debe expresarse en voltios. Esta expresión corresponde a un contacto óhmico por barrera baja (no degenerado).
+
+\capequation{Resistencia específica de contacto (efecto túnel)}
+\vspace{10pt}
+Para un semiconductor fuertemente dopado, donde el transporte dominante es el efecto túnel a través de una barrera angosta:
+\begin{equation}
+\boxed{
+    R_c \propto
+    \exp\left(
+        \frac{2\sqrt{\varepsilon_s m_n^*}\,\phi_B}
+             {\hbar\sqrt{N_d}}
+    \right)
+}
+\label{eq:resistencia-contacto-tunel}
+\end{equation}
+
+\capequation{Densidad de corriente por efecto túnel}
+\vspace{10pt}
+La densidad de corriente en un contacto óhmico por barrera angosta es proporcional a:
+\begin{equation}
+\boxed{
+    J_{ohm} \propto
+    \exp\left(-\frac{q\phi_B}{E_{\infty}}\right)
+}
+\label{eq:corriente-ohmica}
+\end{equation}
+
+donde la energía característica \(E_{\infty}\) está dada por:
+\begin{equation}
+\boxed{
+    E_{\infty} = \frac{q h}{2}
+    \sqrt{\frac{N_d}{\varepsilon_s m_n^*}}
+}
+\label{eq:energia-caracteristica-tunel}
+\end{equation}
+
+\capequation{Altura de barrera para contacto óhmico}
+\vspace{10pt}
+La condición para obtener un contacto óhmico es que la barrera sea lo suficientemente baja (o angosta) como para permitir el libre flujo de portadores en ambos sentidos. En el caso de barrera baja:
+\begin{equation}
+\boxed{
+    \phi_{Bn} = \phi_m - \chi
+}
+\label{eq:barrera-ohmica}
+\end{equation}
+
+\textit{*Nota:} Para el ejercicio 31 se despeja \(\phi_{Bn}\) de la expresión de \(R_c\) por emisión termoiónica. Para el ejercicio 33 se utiliza la expresión de \(R_c\) por efecto túnel con \(N_D\) fuertemente dopado.}
+
+\subsubsection{Comparación entre juntura óhmica y juntura rectificante}
+
+\capequation{Criterio de comportamiento óhmico vs. rectificante}
+\vspace{10pt}
+El comportamiento de una juntura metal-semiconductor depende del ancho de la barrera \(x_d\) frente a la longitud de onda térmica de los portadores. En forma práctica:
+\begin{equation}
+\boxed{
+    \text{Juntura rectificante (Schottky): } N_D \text{ moderado, } x_d \text{ grande}
+}
+\label{eq:criterio-rectificante}
+\end{equation}
+\begin{equation}
+\boxed{
+    \text{Contacto óhmico: } N_D \text{ muy alto, } x_d \text{ angosta}
+}
+\label{eq:criterio-ohmico}
+\end{equation}
+
+\textit{*Nota:} La resistencia de contacto específica \(R_c\) es la figura de mérito para evaluar la calidad de un contacto óhmico. Cuanto menor sea \(R_c\), mejor es el contacto.

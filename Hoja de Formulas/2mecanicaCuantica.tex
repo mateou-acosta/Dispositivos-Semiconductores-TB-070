@@ -1,0 +1,641 @@
+\section{Mecánica cuántica}
+
+% ------- ESTRUCTURA CRISTALINA -------
+\subsection{Estructura cristalina}
+
+\begin{comment}
+\capequation{Relación entre la celda unitaria y la red}
+\begin{equation}
+    \bar{r} = p \,\bar{a} + q\, \bar{b} + s\, \bar{c}
+\end{equation}
+\hspace{7pt} donde $p,q,s \in \mathbb{Z}\,$ y se denominan constantes de red 
+\end{comment}
+
+\capequation{Distancia euclidiana}
+\vspace{10pt} Para calcular la distancia entre un punto $P = (x_1, y_1, z_1)$ 
+
+y otro punto $Q = (x_2, y_2, z_2)$:
+\begin{equation}
+    d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}
+\end{equation}
+
+\capequation{Indices de Miller (o indices cristalográficos)}
+\vspace{10pt} Pasos para calcular los indices de Miller:
+\begin{enumerate}
+    \item Calculo de las intersecciones en funcion de la cte. de red ($a_0$) $\to$ \textit{Ej.}: $\begin{pmatrix} a_0 & 3a_0 & a_0 \end{pmatrix}$
+    \item Elimino la cte. de red $\to$ \textit{Ej.}: $\begin{pmatrix} 1 & 3 & 1 \end{pmatrix}$
+    \item Calculo los reciprocos de cada uno: \\\textit{Ej.}: $\begin{pmatrix} 1 & 1/3 & 1 \end{pmatrix}$
+    \item Multiplico por el minimo común multiplo:
+    \\\textit{Ej.}: $\begin{pmatrix} 3 & 1 & 3 \end{pmatrix}$
+\end{enumerate}
+
+\capequation{Distancia interplanar}
+\vspace{10pt} Siendo $a$ la constante de red, y sus indices de Miller
+\begin{equation}
+    d = \frac{a}{\sqrt{h^2+k^2+l^2}}
+\end{equation}
+\hspace{8pt}*válida para todas las estructras cúbicas (S, FCC, BCC)
+
+\capequation{Densidad volumétrica de átomos}
+\begin{equation}
+    N = \frac{\text{\# átomos por celda unitaria}}{\text{volumen de la celda unitaria}}
+\end{equation}
+
+\capequation{Densidad volumétrica por unidad de masa}
+\begin{equation}
+    \rho = N \times m_{\text{átomo}}
+\end{equation}
+\hspace{8pt} siendo $N$ la densidad volumétrica de átomos
+
+\capequation{Densidad superficial de átomos}
+\begin{equation}
+    \sigma = \frac{\text{\# átomos en el plano}}{\text{superficie del plano}}
+\end{equation}
+
+% ------- MECANICA CUANTICA -------
+\subsection{Mecánica cuántica}
+\subsection*{Principios}
+\capequation{Energía de un fotón}
+\vspace{10pt} La energía de una partícula \textit{sin masa} como es el fotón:
+\begin{equation}
+    E = h \nu = \frac{hc}{\lambda}
+    \label{eq:energia-foton}
+\end{equation}
+\hspace{8pt} 
+\begin{itemize}
+    \item $h$: constante de Planck \;[Js]\;/\;[eVs]
+    \item $\nu$: frecuencia del fotón \;[Hz]
+    \item $c$: velocidad de la luz \;[m/s]
+    \item $\lambda$: longitud de onda del fotón \;[m]
+\end{itemize}
+
+\capequation{Cantidad de movimiento del fotón}
+\begin{equation}
+    p = \frac{h}{\lambda} = \frac{h \nu}{c}
+\end{equation}
+
+\capequation{Función de trabajo del material}
+\vspace{10pt} Es la energía mínima que debe tener un fotón para poder 
+
+generar efecto fotoeléctrico sobre un material
+\begin{equation}
+    \Phi = h \nu_0 = \frac{hc}{\lambda_{\text{máx}}}
+\end{equation}
+\hspace{8pt} 
+\begin{itemize}
+    \item $\nu_0$ frecuencia umbral del fotón \;[Hz]
+\end{itemize}
+
+\capequation{Energía cinética máxima del foto-electrón}
+\begin{equation}
+    E_{k_\text{máx}} = \frac{1}{2} m v^2 = h \nu - h \nu_0 = h \nu - \Phi
+\end{equation}
+
+\capequation{Postulado de de Broglie}
+\vspace{10pt} Establece la dualidad onda-partícula
+\begin{equation}
+    \boxed{
+    \lambda = \frac{h}{p}
+    }
+    \label{eq:postulado_deBroglie}
+\end{equation}
+\hspace{8pt} válida para todo tipo de particulas, con o sin masa.
+
+\capequation{Energía (cinética) de un electrón}
+\begin{equation}
+    E_k = \frac{p^2}{2m}
+\end{equation}
+
+\capequation{Relación de de Broglie - Relación de dispersión gral.}
+\vspace{10pt} En sistemas donde la partícula es libre, la energía 
+
+puede tomar cualquier valor, por lo cual $k \in \mathbb{R}$
+\begin{equation}
+    E = \frac{\hbar^2 k^2}{2m}
+    \label{eq:relacion_dispersion}
+\end{equation}
+\hspace{10pt} siendo $k$ el número de onda medido en 1/m o 1/\AA.
+
+\capequation{Principio de incertidumbre de Heisenberg}
+\vspace{10pt} Expresiones generales:
+\begin{equation}
+    \Delta x \Delta p \geq \frac{\hbar}{2} = \frac{h}{4\pi}
+\end{equation}
+\begin{equation}
+    \Delta E \Delta t \geq \frac{\hbar}{2} = \frac{h}{4\pi}
+\end{equation}
+\hspace{8pt} En función de los parámetros de una onda
+\begin{equation}
+    \Delta k \Delta x \geq \frac{1}{2} \quad \land \quad \Delta \omega \Delta t \geq \frac{1}{2} 
+\end{equation}
+
+\begin{comment}
+\capequation{Energía de una partícula}
+\vspace{10pt} La energía mecánica de la mecánica clásica tiene su 
+
+"equivalente cuántico" de la forma:
+\begin{equation}
+    E = E_{K} + E_{P} = \frac{p^2}{2m} + V(x,t)
+\end{equation}
+\hspace{8pt} siendo $V(x,t)$ la funcion de energía potencial
+\end{comment}
+
+% -------= SCHRÖDINGER -------
+\subsection*{Ecuación de Schrödinger}
+\capequation{Ecuación de Schrödinger 1D}
+\vspace{10pt} Siendo $\psi$ la funcion de onda:
+\begin{equation}
+    \boxed{
+    -\frac{\hbar^2}{2m}\frac{\partial^2 \psi(x,t)}{\partial x^2} + V(x,t)\psi(x,t) = j \hbar \;\frac{\partial \psi(x,t)}{\partial t} 
+    }
+\end{equation}
+\hspace{8pt} y siendo $V$ un potencial energético (no eléctrico) externo.
+
+\capequation{La función de onda como densidad de probabilidad}
+\vspace{10pt} El modulo al cuadrado de la funcion de onda:
+\begin{equation}
+    \textbf{P}(x,t) = \int_{-\infty}^{\infty}{|\psi(x,t)|^2dx} = 1
+\end{equation}
+\hspace{8pt} es por lo tanto una funcion densidad de probabilidad
+
+\begin{comment}
+\capequation{Una solución a la ecuación de Schrödinger}
+\vspace{7pt} Si se toma una funcion potencial constante $V(x) = V_0$
+\begin{equation}
+    \psi(x) = A \, e^{j\beta x} + B \, e^{-j\beta x}
+\end{equation}
+\hspace{8pt} $A$, $B$ se determinan por condiciones de contorno
+\end{comment}
+
+\capequation{Operador Hamiltoneano}
+\begin{equation}
+    \hat{H} =  -\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2} + V(x,t)
+\end{equation}
+
+\capequation{Ecuación de Schrödinger con el operador $\hat{H}$}
+\vspace{10pt} La expresión mas conocida de esta ecuación es:
+\begin{equation}
+    j \hbar \,\frac{\partial \psi(x,t)}{\partial t}  = \hat{H}\,\psi(x,t)
+\end{equation}
+
+\capequation{Ecuación de Schrödinger indepte. del tiempo 1D}
+\vspace{10pt} En el caso unidimensional:
+\begin{equation}
+    E \, \psi(x) = \hat{H}\,\psi(x)
+    \label{eq:Schroedinger}
+\end{equation}
+
+
+\capequation{Ecuación de Schrödinger indepte. del tiempo 3D}
+\vspace{10pt} En el caso tridimensional $\psi(x,y,z)$:
+\begin{equation}
+    E \, \psi= -\frac{\hbar^2}{2m} \nabla^2 \psi+ \psi\;V(x,y,z)
+\end{equation}
+\hspace{8pt} Laplaciano: $\nabla^2 = \partial^2/\partial x^2 + \partial^2/\partial y^2 + \partial^2/\partial z^2$
+
+\capequation{Paquete de ondas para un partícula libre}
+\begin{equation}
+    \psi(x,t) = \frac{1}{\sqrt{2 \pi}} \int_{-\infty}^{\infty} {A(k) \exp{[j(kx - \omega(k) t)]}}dk
+\end{equation}
+\hspace{8pt} es localizada, por lo que tiene incertidumbre en la 
+
+cantidad de movimiento ($\Delta p \geq \hbar/(2\Delta x)$)
+
+\capequation{Relación de dispersión}
+\begin{equation}
+    \omega (k) = \frac{E}{\hbar} = \frac{p^2}{2m \hbar} = \frac{\hbar \,  k^2}{2m}
+\end{equation}
+
+\capequation{Onda monocromática}
+\vspace{10pt} Onda con una sola frecuencia y longitud de onda fija
+\begin{equation}
+    \psi(x,t) = A\,e^{j(kx- \omega t)}: k = 2\pi/\lambda
+\end{equation}
+\hspace{8pt} no es localizada, por lo que tiene energía y cantidad de 
+
+movimiento definidos ($\Delta p = 0, \Delta x \to \infty$)
+
+\capequation{Velocidad de fase}
+\begin{equation}
+    v_f = \nu \lambda = {\omega}/{k} 
+    \label{eq:velocidad-fase}
+\end{equation}
+
+\capequation{Velocidad de grupo}
+\begin{equation}
+    v_g = \frac{\partial \omega}{\partial k} = \frac{\partial}{\partial k} \frac{\hbar k^2}{2m} =\frac{\hbar k}{m}
+    \label{eq:velocidad-grupo}
+\end{equation}
+
+\capequation{Velocidades de una partícula libre}
+\vspace{10pt} A partir de ec. \eqref{eq:velocidad-fase} y \eqref{eq:velocidad-grupo} una partícula con velocidad $v$:
+\begin{equation}
+    v_f = \frac{1}{2}\sqrt{\frac{2E}{m}} = \frac{v}{2} \quad \land \quad v_g = \sqrt{\frac{2E}{m}}  = v
+\end{equation}
+
+% ------- ELECTRÓN LIBRE + POZO DE POTENCIAL -------
+\subsection*{Electrón libre y pozo de potencial}
+
+% ------- POZO DE POTENCIAL -------
+\subsubsection*{Funcion potencial pozo infinito 1D}
+
+\capequation{Solución de la ecuación de onda en el pozo 1D}
+\vspace{10pt} Si el pozo se extiende desde $x_0$ hasta $x_0 + a$, la solución 
+
+general estacionaria es:
+\begin{equation}
+    \psi(x) = A\sin\big[k_n(x - x_0)\big] + B\cos\big[k_n(x - x_0)\big]
+    \label{eq:solucion-gral-pozo}\\
+\end{equation}
+\begin{comment}
+\begin{align*}
+    \psi(x) &= A\sin\big[k_n(x - x_0)\big] \quad + \quad B\cos\big[k_n(x - x_0)\big]
+    \label{eq:solucion-gral-pozo}\\
+    &=C\exp{\big[jk_n(x-x_0)\big]} + D\exp{\big[-jk_n(x-x_0)\big]}
+\end{align*}
+\end{comment}
+\hspace{8pt} donde $k_n = \sqrt{2mE}/\hbar$
+
+
+\capequation{Función de onda normalizada en un pozo simétrico}
+\vspace{10pt} De la solución de la ecuación de onda en el pozose 
+
+obtiene la función de onda normalizada:
+\begin{equation}
+    \psi_n(x) = \sqrt{\frac{2}{a}} \sin\big[k_n(x - x_0)\big]
+\end{equation}
+\hspace{8pt} donde $k_n = {n\pi}/{a}$ \textit{(solo depende del ancho $a$, no de $x_0$).}
+
+\capequation{Condiciones de contorno generales}
+\vspace{10pt} La función de onda debe ser continua y no divergir en 
+
+todo el espacio, por lo que:
+\begin{itemize}
+    \item En un borde $e$ con potencial infinito:
+        \begin{equation}
+            \psi(e) = 0
+        \end{equation}
+    \item En un borde $e$ entre dos regiones con potencial finito:
+        \begin{equation}
+            \psi_I(e) = \psi_{II}(e); \qquad \psi_I'(e) = \psi_{II}'(e)
+        \end{equation}
+\end{itemize}
+
+\capequation{Números cuánticos}
+\renewcommand{\arraystretch}{1.3} 
+\begin{table}[h]
+    \centering
+    \begin{tabular}{c|c|c}
+         número & nombre & valores \\
+         \hline
+         $n$& principal  & $\mathbb{N} \in  \{1,\dots, 7\}$\\
+         $l$& azimutal & $\mathbb{N} \in  \{0, \dots, n-1\}$\\
+         $m_l$& magnético & $\mathbb{N} \in \{-l, \dots, l\}$\\
+         $s$& spin & $\pm 1/2$\\
+    \end{tabular}
+\end{table}
+\textbf{Principio de exclusión de Pauli}: dos $e^-$ no pueden tener la misma combinación de números cuánticos $(n, l, m_l, s)$
+
+\capequation{Relación de dispersión cuantizada}
+\vspace{10pt} Resolviendo la ec. \eqref{eq:relacion_dispersion} en sistemas donde la partícula 
+
+está confinada:
+\begin{equation}
+    E_n = \frac{\hbar^2 k_n^2}{2m}
+    \label{eq:relacion_dispersion_cuantizada}
+\end{equation}
+\hspace{10pt} donde solo puede tomar valores discretos, por lo cual la 
+
+energía está cuantizada con: $k_n \in  \{1,\dots, 7\}$
+
+\capequation{Energía cuantizada en un pozo 1D}
+\vspace{10pt} Resolviendo la ec. \eqref{eq:relacion_dispersion_cuantizada} para un pozo infinito 1D:
+\begin{equation}
+    \boxed{
+    E_n = \frac{h^2 n^2 }{8ma^2}: \quad n \in  \{1,\dots, 7\}
+    }
+\end{equation}
+
+\capequation{Energía cuantizada en un pozo 3D}
+\vspace{10pt} Dado un pozo cubico de lados $a$:
+\begin{equation}
+    E = \frac{\hbar^2 \pi^2 }{2ma^2}(n_x^2 + n_y^2 + n_z^2)
+\end{equation}
+
+% ------- ESCALÓN DE POTENCIAL -------
+\subsubsection*{Funcion potencial escalón}
+\capequation{Condiciones para hallar la funcion de onda}
+\vspace{10pt} Una funcion de onda que interactúa con los recintos I, II:
+\begin{align*}
+    &\psi_I (x_0) = \psi_{II}(x_0) \\
+    &\psi_I'(x_0) = \psi_{II}'(x_0)
+\end{align*}
+\hspace{8pt} debe cumplir ambas condiciones simultáneamente.
+
+\subsubsection*{caso A: $E < V_0$}
+\capequation{Funcion potencial escalón con decaimiento}
+\vspace{10pt} Dada una funcion potencial:
+\begin{equation*}
+        V(x) = 
+        \begin{cases}
+            0 & \text{si } x < 0 \quad \text{(región I)} \\[10pt]
+            V_0 & \text{si } x > 0 \quad \text{(región II)} 
+        \end{cases}
+\end{equation*}
+\hspace{8pt} La solución a la ec. \eqref{eq:Schroedinger} en este caso:
+\begin{equation}
+        \psi(x) = 
+        \begin{cases}
+            Ae^{jk_1x} + Be^{-jk_1x} & \text{si } x \leq 0 \\[5pt]
+            Ce^{-k_2x} (+ \,De^{k_2x}) & \text{si } 0 < x 
+        \end{cases}
+\end{equation}
+\hspace{8pt} donde $k_1 = \sqrt{2mE}/\hbar$ \; y \; $k_2 = \sqrt{2m(V_0-E)}/\hbar$
+
+*para que se cumpla $|\psi|^2 = 0$ se debe imponer $D = 0$.
+
+
+\capequation{Coeficiente de reflexión}
+\begin{equation}
+    R = \frac{v_{\text{R}}}{v_{\text{I}}}\bigg|\frac{\text{reflejada}}{\text{incidente}}\bigg|^2 = \frac{\cancel{k_R}}{\cancel{k_I}} \frac{B\,B^*}{A\,A^*} = \frac{B\,B^*}{A\,A^*}
+\end{equation}
+
+\capequation{Coeficiente de transmisión}
+\begin{equation}
+    T = \frac{v_{\text{T}}}{v_{\text{I}}}\bigg|\frac{\text{transmitida}}{\text{incidente}}\bigg|^2 = \frac{k_{\text{T}}}{k_{\text{I}}}\frac{F\,F^*}{A\,A^*}
+\end{equation}
+
+\capequation{Relación coeficientes de reflexión y transmisión}
+\vspace{10pt} Esto es válido para cualquier tipo de escalón
+\begin{equation}
+    \boxed{
+        R + T = 1
+    }
+\end{equation}
+
+
+\capequation{Distancia de penetración}
+\vspace{10pt} Ocurre en la región donde el potencial $E < V_0$: 
+\begin{equation}
+    \delta = \frac{1}{k} = \frac{\hbar}{\sqrt{2m(V_0 - E)}}
+\end{equation}
+
+\subsubsection*{caso B: $E > V_0$}
+\capequation{Funcion potencial escalón sin decaimiento}
+\vspace{10pt} Dada una funcion potencial:
+\begin{equation*}
+        V(x) = 
+        \begin{cases}
+            0 & \text{si } x < 0 \quad \text{(región I)} \\[5pt]
+            V_0 & \text{si } x > 0 \quad \text{(región II)} 
+        \end{cases}
+\end{equation*}
+\hspace{8pt} La solución a la ec. \eqref{eq:Schroedinger} en este caso:
+\begin{equation}
+        \psi(x) = 
+        \begin{cases}
+            A\,e^{jk_1x} + B\,e^{-jk_1x} & \text{si } x \leq 0 \\[6pt]
+            C\,e^{jk_2x} (+ \;D\,e^{-jk_2x}) & \text{si } 0 < x  
+        \end{cases}
+\end{equation}
+\hspace{8pt} donde $k_1 = \sqrt{2mE}/\hbar$ \; y \; $k_2 = \sqrt{2m(E - V_0)}/\hbar$
+
+*si después de II no hay otro potencial, no hay nada que 
+
+refleje la onda, por lo cual $D = 0$.
+
+\capequation{Coeficiente de reflexión}
+\begin{equation}
+    R = \frac{v_{\text{R}}}{v_{\text{I}}}\bigg|\frac{\text{reflejada}}{\text{incidente}}\bigg|^2 = \frac{\cancel{k_R}}{\cancel{k_I}} \frac{B\,B^*}{A\,A^*} =  \frac{B\,B^*}{A\,A^*}
+\end{equation}
+
+\capequation{Coeficiente de transmisión}
+\begin{equation}
+    T = \frac{v_{\text{T}}}{v_{\text{I}}}\bigg|\frac{\text{transmitida}}{\text{incidente}}\bigg|^2 =  \frac{k_{\text{T}}}{k_{\text{I.}}}\frac{C\,C^*}{A\,A^*}
+\end{equation}
+
+\vspace{4pt} Para el escalón $V(x)=0$ si $x<0$ y $V(x)=V_0$ si $x>0$, con $E>V_0$:
+\begin{equation}
+    \boxed{\begin{gathered}
+        T=\frac{4k_1k_2}{(k_1+k_2)^2}\\
+        k_1=\frac{\sqrt{2mE}}{\hbar},\qquad
+        k_2=\frac{\sqrt{2m(E-V_0)}}{\hbar}
+    \end{gathered}}
+\end{equation}
+\hspace{8pt} El factor $k_2/k_1$ del coeficiente de transmisión es el cociente de flujos; $T$ es adimensional.
+
+\subsubsection*{Funcion barrera de potencial}
+\capequation{Función barrera de potencial (efecto túnel)}
+\vspace{10pt} Dada una funcion potencial:
+\begin{equation*}
+        V(x) = 
+        \begin{cases}
+            0 & \text{si } x \leq 0 \quad \text{(región I)} \\[4pt]
+            V_0 & \text{si } 0 < x \leq a \quad \text{(región II)}\\[4pt]
+            0 & \text{si } a < x \quad \text{(región III)}
+        \end{cases}
+\end{equation*}
+\hspace{8pt} La solución a la ec. \eqref{eq:Schroedinger} en este caso:
+\begin{equation}
+        \psi(x) = 
+        \begin{cases}
+            Ae^{jk_1x} + Be^{-jk_1x} & \text{si } x \leq 0 \\[5pt]
+            Ce^{k_2x} + De^{-k_2x} & \text{si } 0 < x \leq a\\[5pt] 
+            Fe^{jk_1x} (+ \;Ge^{-jk_1x} )& \text{si } a < x  
+        \end{cases}
+\end{equation}
+\hspace{8pt} donde $k_1 = \sqrt{2mE}/\hbar$ y $k_2 = \sqrt{2m(V_0-E)}/\hbar$
+
+*si después de II no hay otro potencial, no hay nada que 
+
+refleje la onda, por lo cual $G = 0$.
+
+\capequation{Probabilidad de efecto túnel}
+\vspace{10pt} La probabilidad de que una partícula de masa $m$ atraviese 
+
+una barrera de potencial de ancho $a$ es:
+\begin{equation}
+    T = \frac{v_3 C^*C}{v_1 A^*A} = \bigg[ 1 + \frac{\sinh^2{(k_2 a)}}{4\frac{E}{V_0}(1 - \frac{E}{V_0})}\bigg]^{-1}
+\end{equation}
+\hspace{8pt} siendo el argumento del seno hiperbólico:
+\begin{equation}
+    k_2 a = \sqrt{\frac{2mV_0 a^2}{\hbar^2}\bigg(1-\frac{E}{V_0}\bigg)}
+\end{equation}
+
+\capequation{Aproximación WKB para una barrera gruesa}
+\vspace{6pt} Para $V(x)>E$ entre los puntos de retorno $x_1$ y $x_2$, y con variación espacial suficientemente lenta del potencial:
+\begin{equation}
+    K(x)=\frac{\sqrt{2m[V(x)-E]}}{\hbar}
+\end{equation}
+\hspace{8pt} $K(x)$ es el decaimiento espacial de la función de onda dentro de la barrera: crece con $V-E$ y con $m$, y su integral mide el ``costo total'' de atravesarla. 
+
+\begin{equation}
+    T\approx\exp\left[-2\int_{x_1}^{x_2}K(x)\,dx\right]
+\end{equation}
+Es una aproximación de barrera opaca ($T\ll 1$); el exponente crece como $\sqrt{m}$, por lo que a igual barrera el túnel es mucho menos probable para un protón que para un electrón.
+
+\capequation{Transversal a todos los casos electrón-potencial}
+\vspace{10pt}
+\textit{Nota general:} Dependiendo de la dirección en la que se mueva el $e^-$, la $A$ acompañara al término incidente y la $B$ al término reflejado. Y viceversa. En todos estos casos el $e^-$ se mueve de $-x$ a $+x$.
+\vspace{4pt}
+
+% ------- TEORÍA CUÁNTICA DE SÓLIDOS -------
+\subsection{Teoría cuántica de sólidos}
+\subsubsection*{Bandas de energía unidimensionales}
+
+\capequation{Velocidad de grupo de una partícula}
+\begin{equation}
+    v_g(E) = \frac{1}{\hbar} = \frac{dE}{dk}
+\end{equation}
+\hspace{8pt} siendo $k = [\text{\AA}^{-1}]$ el vector de onda del $e^-$ en el cristal
+
+\capequation{Masa efectiva}
+\vspace{10pt} Es la masa que aparentemente tiene una partícula al 
+
+moverse dentro de un cristal
+\begin{equation}
+    \boxed{
+        m^* = \frac{\hbar^2}{d^2E/dk^2}
+    }
+\end{equation}
+
+\capequation{Aproximación de la masa efectiva}
+\vspace{10pt}Dado que cerca del "extremo de la banda" (donde la 
+
+derivada es nula), la energía se comporta como una 
+
+parábola se obtiene directamente:
+\begin{equation}
+    m^* = \frac{\hbar^2}{2C}
+\end{equation}
+\hspace{8pt} siendo $C$ el coeficiente de la aproximación parabólica:
+\begin{equation}
+    C = \frac{E}{k^2}
+\end{equation}
+
+que determina qué tan "abierta" o "cerrada" es la 
+
+parábola de la banda de energía
+
+\capequation{Estados cuánticos}
+\vspace{10pt} En una banda de energía, cada electrón puede 
+
+tener un único estado de energía, definido por el conjunto:
+\begin{equation}
+    \{E;  \,k; \, s \}
+\end{equation}
+\hspace{8pt} Energia, vector de onda, y spin.
+
+\capequation{Densidad de estados en la BC}
+\vspace{10pt} Es la cantidad de estados de energía por unidad de 
+
+volumen en la BC.
+\begin{equation}
+    \boxed{
+    g_c(E)dE = \frac{8\sqrt{2}\pi(m_n^*)^{3/2}}{h^3} \sqrt{E - E_c}\,dE
+    }
+    \label{eq:densidad_estados_BC}
+\end{equation}
+\hspace{8pt} es decir, la cantidad de "lugares" disponibles para 
+
+electrones en cada nivel de energía
+\begin{itemize}
+    \item $m_n^*$: Masa efectiva del electrón
+    \item $E$: Energía del electrón [J]
+    \item $E_c$: Energía mínima de la BC [J]
+\end{itemize}
+Unidades: $g_c(E)dE = [\text{m}^{-3}]$ o $g_c(E) = [\text{m}^{-3}\text{J}^{-1}]$
+
+\capequation{Densidad de estados en la BV}
+\vspace{10pt} Es la cantidad de estados de energía por unidad de 
+
+volumen en la BV.
+\begin{equation}
+    \boxed{
+    g_v(E)dE = \frac{8\sqrt{2}\pi(m_p^*)^{3/2}}{h^3} \sqrt{E_v - E}\, dE
+    }
+    \label{eq:densidad_estados_BV}
+\end{equation}
+\hspace{8pt} es decir, la cantidad de "lugares" disponibles para huecos 
+
+en cada nivel de energía
+\begin{itemize}
+    \item $m_p^*$: Masa efectiva del hueco
+    \item $E$: Energía del hueco [eV]
+    \item $E_v$: Energía máxima de la banda de valencia [eV]
+\end{itemize}
+Unidades: $g_v(E)dE = [\text{m}^{-3}]$ o $g_v(E) = [\text{m}^{-3}\text{J}^{-1}]$
+%Unidades: $ 1 / m^{3} J^{3/2}$
+
+\capequation{Masa efectiva para la densidad de estados}
+\vspace{10pt} Existen casos en lo que las constantes $m^*$ de las ec. (\ref{eq:densidad_estados_BC}) 
+
+y (\ref{eq:densidad_estados_BV}), no son dato y hay que calcularlas a partir de:
+\begin{equation}
+    m^*_{\text{de}} = (g_v^2\ m_l\ m_t^2)^{1/3}
+\end{equation}
+\begin{itemize}
+    \item $g_v$: número de valles o elipsoides equivalentes
+    \item $m_l$: masa longitudinal
+    \item $m_t$: masa transversal
+\end{itemize}
+
+\capequation{Masa efectiva para la conductividad}
+\begin{equation}
+    m^*_{\text{ce}} = \bigg[\frac{1}{3}\bigg(\frac{1}{m_l} + \frac{2}{m_t}\bigg)\bigg]^{-1}
+\end{equation}
+
+\capequation{Número total de estados de energía}
+\vspace{10pt} El numero total $(N)$ de estados de energía, en $[E_1, E_2]$:
+\begin{equation}
+    N = \int_{E_1}^{E_2}\,{g(E)}\,dE
+\end{equation}
+\hspace{8pt} utilizando $g_c(E)$ o $g_v(E)$ según corresponda.
+
+\capequation{Función de Fermi-Dirac}
+\vspace{10pt} Esta distribución expresa la probabilidad de que un 
+
+estado de energía $E$ esté ocupado por un electrón.
+\begin{equation}
+    \boxed{
+        f_{e^-}(E) = \frac{1}{1 + \exp\left(\frac{E - E_F}{kT}\right)}
+    }
+    \label{eq:Fermi-Dirac}
+\end{equation}
+\begin{itemize}
+    \item $E_F$: nivel de Fermi (energía de referencia)
+    \item $k$: constante de Boltzmann
+    \item $T$: temperatura absoluta
+\end{itemize}
+
+\capequation{Funcion de Fermi-Dirac para huecos}
+\vspace{10pt} Esta distribución expresa la probabilidad de que un 
+
+estado de energía $E$ esté ocupado por un hueco.
+\begin{equation}
+    f_{h^+}(E) = 1 - f_{e^-}(E)
+\end{equation}
+%\hspace{8pt} donde $f_{e^-}(E)$ es la función de Fermi-Dirac para e$^-$
+
+\capequation{Aproximación de Maxwell-Boltzmann}
+\vspace{10pt} Esta distribución es una aproximación clásica de la 
+
+distribución de Fermi-Dirac ec. (\ref{eq:Fermi-Dirac}), bajo la condición
+\begin{comment}
+\begin{equation*}
+    \exp\left(\frac{E - E_F}{kT}\right) \gg 1
+\end{equation*}
+\end{comment}
+\begin{equation*}
+    |E- E_F| > 3kT
+\end{equation*}
+\hspace{10pt} obteniéndose de esta forma:
+\begin{equation}
+    \boxed{
+    f_{e^-_{\text{boltz}}}(E) = \exp\left[{-\frac{(E - E_F)}{kT}}\right]
+    }
+\end{equation}
+\begin{equation}
+    f_{h^+_{\text{boltz}}}(E) = 1 - f_{e^-_{\text{boltz}}}(E) = \exp\left[{-\frac{(E_F - E)}{kT}}\right]
+\end{equation}
+

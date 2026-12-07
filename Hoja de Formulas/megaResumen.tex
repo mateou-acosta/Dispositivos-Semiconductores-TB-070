@@ -1,0 +1,202 @@
+\small
+\textbf{Convención de unidades.} Salvo indicación contraria: concentraciones en \(\si{cm^{-3}}\), longitudes en \(\si{cm}\), difusión en \(\si{cm^2/s}\), movilidad en \(\si{cm^2/(V.s)}\), campo en \(\si{V/cm}\), densidades de corriente en \(\si{A/cm^2}\), capacitancias por área en \(\si{F/cm^2}\). En mecánica cuántica, usar SI (\(\si{m}\), \(\si{kg}\), \(\si{J}\)) o convertir coherentemente; \(qV\) es energía en joules y \(V\) en eV para una carga elemental.
+
+\section{Mecánica cuántica y teoría de bandas}
+\subsection{Pozo 3D infinito asimétrico}
+Para una caja de lados \(L_x,L_y,L_z\), paredes infinitas y masa constante \(m\):
+\begin{equation*}
+E_{n_xn_yn_z}=\frac{\hbar^2\pi^2}{2m}\!\left(\frac{n_x^2}{L_x^2}+\frac{n_y^2}{L_y^2}+\frac{n_z^2}{L_z^2}\right),\quad n_i=1,2,\ldots
+\end{equation*}
+Las ternas distintas producen niveles distintos si las dimensiones son genéricas e inconmensurables; la asimetría elimina degeneraciones orbitales accidentales, no la degeneración de espín: cada estado espacial admite dos electrones (espín \(\uparrow,\downarrow\)), por el principio de Pauli. En una caja simétrica pueden persistir degeneraciones orbitales.
+
+\subsection{Escalón y barrera}
+Escalón de altura \(V_0\), incidencia desde la región 1, \(E>V_0\), potencial constante a cada lado y dispersión elástica:
+\begin{equation*}
+k_i=\frac{\sqrt{2m(E-V_i)}}{\hbar},\qquad
+T=\frac{k_2}{k_1}|t|^2=\frac{4k_1k_2}{(k_1+k_2)^2}.
+\end{equation*}
+El factor \(k_2/k_1\) es el cociente de flujos (velocidades de grupo); \(R=|r|^2\) y \(R+T=1\). Si \(E<V_0\), el medio 2 es evanescente y no hay transmisión estacionaria neta a través de un escalón semiinfinito.
+
+Para una barrera con dos puntos de retorno clásicos \(x_1,x_2\), aproximación WKB válida si el potencial varía lentamente a escala de la longitud de onda:
+\begin{equation*}
+T\simeq e^{-2\int_{x_1}^{x_2}\!\sqrt{2m[V(x)-E]}/\hbar\,dx}.
+\end{equation*}
+Barrera rectangular de ancho \(a\), altura \(V_0>E\), y barrera suficientemente opaca (prefactores ignorados):
+\begin{equation*}
+T\simeq e^{-2a\sqrt{2m(V_0-E)}/\hbar}.
+\end{equation*}
+La probabilidad cae exponencialmente con \(\sqrt m\): a igual barrera, un protón atraviesa mucho menos que un electrón (\(m_p\approx1836m_e\)); el cociente exacto depende además de los prefactores y del régimen.
+
+\subsection{Bandas, masa efectiva y ocupación}
+En una banda parabólica isotrópica cerca de un extremo:
+\begin{equation*}
+m^*=\frac{\hbar^2}{d^2E/dk^2},\qquad [m^*]=\si{kg}.
+\end{equation*}
+En el máximo de valencia la curvatura electrónica es negativa; la masa efectiva del hueco se define positiva con la curvatura de la banda de huecos. Densidad de estados de conducción por volumen y energía, banda parabólica 3D, incluyendo espín:
+\begin{equation*}
+g_c(E)=\frac{1}{2\pi^2}\left(\frac{2m_n^*}{\hbar^2}\right)^{3/2}\!\sqrt{E-E_c},\quad E\ge E_c.
+\end{equation*}
+Su unidad es \(\si{m^{-3}J^{-1}}\) (o \(\si{cm^{-3}eV^{-1}}\) si se convierte todo consistentemente); vale cerca del borde de banda y para una banda isotrópica. Para valles degenerados, multiplicar por su degeneración.
+
+Probabilidad de ocupación de un estado de energía \(E\):
+\begin{equation*}
+f(E)=\frac{1}{1+e^{(E-E_F)/kT}}.
+\end{equation*}
+Límite no degenerado de Maxwell--Boltzmann: \(f(E)\simeq e^{-(E-E_F)/kT}\) si \(E-E_F\gtrsim3kT\) para los estados relevantes. En semiconductores, se usa típicamente si \(E_c-E_F\gtrsim3kT\) para electrones o \(E_F-E_v\gtrsim3kT\) para huecos; \(kT\) debe expresarse en las mismas unidades que la energía.
+
+\section{Semiconductores en equilibrio y dopaje}
+\subsection{Acción de masas y neutralidad}
+En equilibrio térmico, semiconductor no degenerado y bandas aproximadamente parabólicas:
+\begin{equation*}
+n_0p_0=n_i^2,\qquad n_0-p_0=N_D^+-N_A^-.
+\end{equation*}
+La segunda relación supone neutralidad macroscópica; en forma general, \(p_0+N_D^+=n_0+N_A^-\). Para dopantes totalmente ionizados: \(N_D^+\simeq N_D\), \(N_A^-\simeq N_A\). Las concentraciones se expresan en \(\si{cm^{-3}}\).
+
+\subsection{Dopaje graduado y campo interno}
+En equilibrio, material tipo N, dopantes donores totalmente ionizados, \(n\simeq N_D(x)\), agujeros despreciables y movilidad/difusión locales relacionadas por Einstein:
+\begin{equation*}
+E(x)=-V_{th}\frac{d}{dx}\ln N_D(x)
+=-V_{th}\frac{1}{N_D}\frac{dN_D}{dx},\qquad V_{th}=\frac{kT}{q}.
+\end{equation*}
+Se obtiene de \(J_n=q\mu_n nE+qD_n\,dn/dx=0\) y \(D_n/\mu_n=V_{th}\); no es una fórmula general fuera de equilibrio. Para \(N_D=N_0e^{x/L_g}\), el campo es uniforme: \(E=-V_{th}/L_g\). A \(\SI{300}{K}\), \(V_{th}\simeq\SI{25.9}{mV}\).
+
+\subsection{Nivel de Fermi}
+Para semiconductor no degenerado en equilibrio:
+\begin{equation*}
+E_F-E_{Fi}=kT\ln\!\frac{n_0}{n_i}\simeq kT\ln\!\frac{N_D}{n_i}\quad(\text{tipo N}),
+\end{equation*}
+\begin{equation*}
+E_{Fi}-E_F=kT\ln\!\frac{p_0}{n_i}\simeq kT\ln\!\frac{N_A}{n_i}\quad(\text{tipo P}).
+\end{equation*}
+Las aproximaciones requieren dopaje dominante, ionización completa y régimen extrínseco; no aplicar si el material es degenerado o si hay compensación importante.
+
+\section{Transporte fuera de equilibrio y recombinación SRH}
+\subsection{Difusión ambipolar y condición superficial}
+Para una perturbación cuasineutra \(\delta n=\delta p=\delta\), en 1D y campo eléctrico nulo (o despreciando deriva), con coeficientes aproximadamente constantes:
+\begin{equation*}
+\frac{\partial\delta}{\partial t}=D_a\frac{\partial^2\delta}{\partial x^2}-\frac{\delta}{\tau_a}+G.
+\end{equation*}
+En plasma cuasineutro uniforme, \(D_a=(D_n\mu_p p+D_p\mu_n n)/(\mu_n n+\mu_p p)\); \(D_a\) está en \(\si{cm^2/s}\). Con campo o condiciones fuera de cuasineutralidad se debe resolver la ecuación de transporte completa. Bajo bajo nivel de inyección (CBNI) en material tipo P: \(\delta n\ll p_0\), exceso dominado por electrones minoritarios y \(D_a\simeq D_n\), \(\tau_a\simeq\tau_{n0}\):
+\begin{equation*}
+\partial_t\delta n=D_n\partial_{xx}\delta n-\delta n/\tau_{n0}+G.
+\end{equation*}
+
+Para una superficie en \(x=0\), semiconductor ocupando \(x>0\), recombinación superficial lineal de velocidad \(S_r\) (\(\si{cm/s}\)):
+\begin{equation*}
+D_n\left.\frac{d\delta n}{dx}\right|_{0}=S_r\,\delta n(0).
+\end{equation*}
+El signo corresponde a la normal saliente en \(x=0\); \(S_r=0\) es superficie pasivada y \(S_r\to\infty\) fuerza \(\delta n(0)\to0\).
+
+\subsection{Alto campo}
+En campos intensos, la velocidad de deriva deja de crecer linealmente y se aproxima a la velocidad de saturación:
+\begin{equation*}
+|v_d|\simeq v_{sat}\sim\SI{1e7}{cm/s}\quad(\text{Si, orden de magnitud}).
+\end{equation*}
+La saturación se asocia principalmente a dispersión/emisión de fonones ópticos; el valor exacto depende del material, temperatura y campo.
+
+\subsection{SRH en volumen y zona de carga espacial}
+Tasa neta SRH por unidad de volumen, modelo de un nivel trampa:
+\begin{equation*}
+U_{SRH}=\frac{np-n_i^2}{\tau_{p0}(n+n_1)+\tau_{n0}(p+p_1)}.
+\end{equation*}
+Aquí \(U>0\) indica recombinación neta, \(U<0\) generación; \(\tau_{n0,p0}\) son tiempos característicos, y \(n_1,p_1\) dependen de la energía del defecto. Bajo CBNI en tipo P, \(U\simeq\delta n/\tau_{n0}\) si domina la recombinación de minoritarios. En la región de vaciamiento, trampa aproximadamente en mitad de banda, \(\tau_{n0}=\tau_{p0}=\tau_0\), y ancho \(W_d\):
+\begin{equation*}
+G_{SCR}\simeq\frac{n_i}{2\tau_0},\qquad
+J_{GR}\simeq qW_d\frac{n_i}{2\tau_0}\quad(\text{polarización inversa}).
+\end{equation*}
+En directa, recombinación dominante en SCR e idealidad \(m=2\):
+\begin{equation*}
+J_{rec}\simeq J_{02}\!\left(e^{qV_a/(2kT)}-1\right).
+\end{equation*}
+Estos resultados requieren el modelo SRH indicado; defectos fuera del centro de banda o tiempos desiguales cambian los prefactores.
+
+\section{Junturas P--N y diodos}
+\subsection{Equilibrio y aproximación de vaciamiento}
+Juntura abrupta, no degenerada y dopantes ionizados:
+\begin{equation*}
+\phi_{bi}=V_{th}\ln\!\left(\frac{N_A N_D}{n_i^2}\right).
+\end{equation*}
+En vaciamiento se suponen portadores móviles despreciables dentro de la SCR y regiones cuasineutras fuera. Para polarización directa \(V_a\) (reduce la barrera), defina \(V_R=-V_a>0\) en inversa; el ancho total y sus tramos son:
+\begin{align*}
+x_d &= \sqrt{\frac{2\varepsilon_s}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)(\phi_{bi}-V_a)},\\
+x_p &= \frac{N_D}{N_A+N_D}x_d, \qquad x_n = \frac{N_A}{N_A+N_D}x_d.
+\end{align*}
+Requiere \(\phi_{bi}-V_a>0\); con \(N\) en \(\si{cm^{-3}}\), usar \(\varepsilon_s\) en \(\si{F/cm}\), \(x\) en cm y voltajes en V. Campo máximo:
+\begin{equation*}
+|E_{max}|=\frac{qN_Ax_p}{\varepsilon_s}=\frac{qN_Dx_n}{\varepsilon_s}=\frac{2(\phi_{bi}-V_a)}{x_d}.
+\end{equation*}
+Juntura P\textsuperscript{+}N con \(N_A\gg N_D\): \(x_d\simeq x_n\), \(x_p\ll x_n\).
+
+\subsection{Diodo corto frente a largo}
+Juntura abrupta, inyección de bajo nivel, estado estacionario, sin generación/recombinación significativa en la SCR; \(W'_n,W'_p\) son anchos neutros y \(L_{n,p}=\sqrt{D_{n,p}\tau_{n,p}}\):
+\begin{center}\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.19\columnwidth}XX@{}}
+\toprule
+&\textbf{Corto} & \textbf{Largo}\\
+\midrule
+Condición & \(W'\ll L\) & \(W'\gg L\)\\
+Perfil minoritario & Aproximadamente lineal & Exponencial; decae en \(L\)\\
+Corriente de saturación & \(q n_i^2\!\left[\frac{D_n}{N_AW'_p}+\frac{D_p}{N_DW'_n}\right]\) & \(q n_i^2\!\left[\frac{D_n}{N_AL_n}+\frac{D_p}{N_DL_p}\right]\)\\
+Escala & depende de \(W'\) & depende de \(L\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Las expresiones son \(J_s\) en \(\si{A/cm^2}\). Aplicar cada término según la región neutra y el portador minoritario correspondientes; si un lado no es corto/largo, usar la solución finita general, no forzar la aproximación.
+\begin{equation*}
+J=J_s\left(e^{V_a/V_{th}}-1\right)\quad(m=1,\ \text{difusión ideal}).
+\end{equation*}
+
+\subsection{Capacitancias y ruptura}
+Capacitancia de transición por área y total bajo vaciamiento:
+\begin{equation*}
+C'_j=\frac{\varepsilon_s}{x_d},\qquad C_j=A C'_j.
+\end{equation*}
+Capacitancia de difusión en directa, carga almacenada \(Q\simeq\tau_F I\):
+\begin{equation*}
+C_d=\frac{dQ}{dV_a}\simeq\frac{\tau_F I}{mV_{th}},
+\end{equation*}
+\(m\) es el factor de idealidad de la corriente considerada (usualmente 1 para difusión ideal), y \(\tau_F\) el tiempo de tránsito/almacenamiento efectivo. Es aproximación de pequeña señal en directa.
+
+\begin{center}\footnotesize
+\begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}p{0.20\columnwidth}XX@{}}
+\toprule
+&\textbf{Zener} & \textbf{Avalancha}\\
+\midrule
+Dopaje & Elevado; juntura abrupta muy dopada & Moderado/bajo\\
+Mecanismo & Túnel interbanda & Multiplicación por impacto\\
+Coeficiente térmico & \(dV_{BR}/dT<0\) (típico) & \(dV_{BR}/dT>0\) (típico)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+En rupturas mixtas, el signo y magnitud dependen de cuál mecanismo domine.
+
+\section{Estructuras MOS y MOSFET}
+\subsection{Flat-band, umbral y superficie}
+MOS idealizado; capacitancia de óxido por área \(C'_{ox}=\varepsilon_{ox}/t_{ox}\). Tensión de banda plana:
+\begin{equation*}
+V_{FB}=\phi_{ms}-\frac{Q'_{ox}}{C'_{ox}},
+\end{equation*}
+con diferencia de funciones trabajo metal--semiconductor \(\phi_{ms}\) en V y carga efectiva fija/interfaz \(Q'_{ox}\) en \(\si{C/cm^2}\). Para NMOS de sustrato P, sin efecto de cuerpo adicional:
+\begin{equation*}
+V_T=V_{FB}+2\phi_F+\frac{\sqrt{4q\varepsilon_sN_A\phi_F}}{C'_{ox}},\qquad
+\phi_F=V_{th}\ln\!\frac{N_A}{n_i}.
+\end{equation*}
+La fórmula supone dopaje uniforme, agotamiento abrupto, inversión fuerte en \(\psi_s=2\phi_F\) e ionización completa. Acumulación: portadores mayoritarios atraídos a la interfase; despoblamiento: se vacía la zona superficial de mayoritarios y queda carga fija ionizada; inversión: aparece una capa superficial de minoritarios. Las polaridades se invierten en PMOS/sustrato N.
+
+\subsection{Capacitancia MOS: baja y alta frecuencia}
+Capacitancias por área, sin trampas de interfaz ni fugas. En acumulación, \(C'\simeq C'_{ox}\). En despoblamiento, óxido y región de agotamiento en serie. En inversión fuerte:
+\begin{equation*}
+C'_{min}=\left(\frac{1}{C'_{ox}}+\frac{1}{C'_{dep,max}}\right)^{-1}.
+\end{equation*}
+Alta frecuencia: los minoritarios no siguen la señal pequeña y \(C'\to C'_{min}\). Baja frecuencia (o cuasiestática): la inversión responde y \(C'\to C'_{ox}\). La curva exacta depende del barrido, frecuencia, generación/recombinación y calidad de la interfaz.
+
+\subsection{MOSFET de canal largo}
+NMOS de enriquecimiento, canal uniforme, inversión fuerte, movilidad constante, sin modulación de longitud de canal ni efectos de velocidad de saturación. \(W,L\) son ancho y largo del canal, \(V_{OV}=V_{GS}-V_T\), y \(C'_{ox}\) va en \(\si{F/cm^2}\) si las dimensiones están en cm:
+\begin{align*}
+I_D&=\mu_n C'_{ox}\frac{W}{L}\left[(V_{GS}-V_T)V_{DS}-\frac{V_{DS}^2}{2}\right],\\
+&\hspace{18mm}V_{GS}>V_T,\quad 0\le V_{DS}<V_{OV}\quad(\text{triodo}),\\
+V_{DS,sat}&=V_{GS}-V_T=V_{OV},\\
+I_{D,sat}&=\frac{1}{2}\mu_n C'_{ox}\frac{W}{L}(V_{GS}-V_T)^2,\\
+&\hspace{18mm}V_{GS}>V_T,\quad V_{DS}\ge V_{OV}\quad(\text{saturación ideal}).
+\end{align*}
+Si \(V_{GS}\le V_T\), el transistor está en corte en el modelo ideal. La saturación por pinzamiento del canal no es la saturación de velocidad de portadores.

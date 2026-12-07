@@ -1,0 +1,707 @@
+\section{Física de Semiconductores}
+
+% ============= 3.1 SC EN EQUILIBRIO =================
+\subsection{Semiconductores en equilibrio}
+
+\subsubsection{Semiconductores intrínsecos}
+\capequation{Densidad de portadores por unidad de energía}
+\vspace{10pt} Si no se cumple la aprox. de Boltzmann, la integral se 
+
+vuelve imposible de resolver:
+\begin{equation}
+    N(E) = g_c(E)f_{e^-_{\text{boltz}}}(E)
+\end{equation}
+
+\capequation{Concentración de electrones}
+\begin{equation}
+    n_0 = \int_{E_c}^{E_c+\alpha kt}{g_c(E)f_{e^-_{\text{boltz}}}(E)dE}
+\end{equation}
+\hspace{8pt} en el caso $E_c+\alpha kt \to \infty$
+\begin{equation}
+    \boxed{
+    n_0 = N_c \exp\left[\frac{-(E_c - E_F)}{kT}\right]
+    }
+\end{equation}
+\hspace{8pt} donde $N_c$ es la \textit{concentración efectiva} en la BC:
+\begin{equation}
+    N_c = 2 \left({\frac{2 \pi \,m_n^*\;kT}{h^2}}\right)^{3/2}
+\end{equation}
+\hspace{8pt}Si se toma $m_n^* = m_0$: \quad $N_{c0} = 2.51 \times 10^{19}$ cm$^{-3}$
+
+\capequation{Concentración de huecos}
+\begin{equation}
+    p_0 = \int_{E_v-\alpha kt}^{E_v}{g_v(E)f_{h^+_{\text{boltz}}}(E)dE}
+\end{equation}
+\hspace{8pt} en el caso $E_v-\alpha kt \to \infty$
+\begin{equation}
+    \boxed{
+    p_0 = N_v \exp\left[\frac{-(E_F - E_v)}{kT}\right]
+    }
+\end{equation}
+\hspace{8pt} donde $N_v$ es la \textit{concentración efectiva} en la BV:
+\begin{equation}
+    N_v = 2 \left({\frac{2 \pi \,m_p^*\;kT}{h^2}}\right)^{3/2}
+\end{equation}
+
+\capequation{Concentración de portadores}
+\vspace{10pt} La cantidad de portadores por unidad de volumen que se 
+
+generan térmicamente
+\begin{equation}
+    n_i = 2 \left({\frac{2 \pi \sqrt{m_n^* m_p^*}\;kT}{h^2}}\right)^{3/2}\exp\left({\frac{-E_g}{2kT}}\right)
+\end{equation}
+\hspace{10pt} Expresado en funcion de las concentraciones efectivas:
+\begin{equation}
+    n_i^2 = N_c N_v \exp\left({\frac{-E_g}{kT}}\right)
+\end{equation}
+Expresion obtenida por DF en función de las masas efectivas de los $e^-$ y $h^+$, y de la temperatura:
+\begin{equation*}
+    \boxed{
+    n_i = \sqrt{ N_{c_0} N_{v_0}} \biggr(\frac{m_n^*}{m_{0}} \frac{m_p^*}{m_{0}}\biggr)^{3/4}
+    \biggr(\frac{T}{300\text{K}}\biggr)^{3/2}
+    \exp\left({\frac{-E_g}{2kT}}\right)
+    }
+\end{equation*}
+
+$\sqrt{ N_{c_0} N_{v_0}} = 2 \left({\frac{2 \pi m_{0} \;k \; 300\text{K}}{h^2}}\right)^{3/2} = 2,5 \times 10^{19} \, \text{cm}^{-3}$
+
+\capequation{Relación entre concentraciones}
+\vspace{10pt} En los SC intrínsecos el numero de electrones es siempre 
+
+igual al numero de huecos, por lo tanto se cumple:
+\begin{equation}
+    n_0 = p_0 = n_i
+\end{equation}
+\begin{equation}
+    E_{f} = E_{fi}
+\end{equation}
+
+\capequation{Posición del nivel de Fermi intrínseco}
+\begin{equation}
+    E_{Fi} = \frac{1}{2}(E_c + E_v) + \frac{3}{4} kT \ln\left(\frac{m_p^*}{m_n^*}\right)
+\end{equation}
+\hspace{8pt} generalmente, para simplificar, se asume $m_n^* = m_p^*$
+
+
+\subsubsection{Semiconductores extrínsecos}
+
+\capequation{Concentración de portadores en equilibrio}
+\vspace{10pt} En un material de tipo N, la concentración se resume en:
+\begin{equation}
+    n_0 = n_i \exp\left(\frac{E_F - E_{Fi}}{kT}\right)
+    \label{eq:concentracion-portadores-eq}
+\end{equation}
+\hspace{8pt} En un material de tipo P, la concentración se resume en:
+\begin{equation}
+    p_0 = n_i \exp\left[\frac{-(E_F - E_{Fi})}{kT}\right]
+    \label{eq:concentracion-huecos-eq}
+\end{equation}
+
+\capequation{Posición del nivel de Fermi}
+\vspace{10pt} A partir de las ec. \eqref{eq:concentracion-portadores-eq} y \eqref{eq:concentracion-huecos-eq} se obtiene:
+\begin{itemize}
+    \item Material Tipo N:
+    \vspace{-10pt}
+    \begin{equation}
+        E_F - E_{Fi} = kT \ln{\left( \frac{n_0}{n_i}\right)}
+    \end{equation}
+    \item Material Tipo P:
+    \vspace{-10pt}
+    \begin{equation}
+        E_F - E_{Fi} = -kT \ln{\left( \frac{p_0}{n_i}\right)}
+    \end{equation}
+\end{itemize}
+
+\capequation{Concentración de portadores en materiales dopados}
+\begin{itemize}
+    \item Material de tipo N: dopado con átomos donores $N_D$
+    \begin{equation}
+    \boxed{
+    n_0 = \frac{\left(N_D - N_A\right)}{2} + \sqrt{\frac{\left(N_D - N_A\right)^2}{4} + n_i^2}
+    }
+    \end{equation}
+    \item Material Tipo P: dopado con átomos aceptores $N_A$
+    \begin{equation}
+    \boxed{
+         p_0 = \frac{\left(N_A - N_D\right)}{2} + \sqrt{\frac{\left(N_A - N_D\right)^2}{4} + n_i^2}
+    }
+    \end{equation}
+\end{itemize}
+\textit{*Nota:} si se tiene $\{N_D,\,N_A\}$ $\gg n_i$ se puede despreciar este termino y resulta en:
+\begin{equation}
+    n_0 = N_D - N_A
+\end{equation}
+\begin{equation}
+    p_0 = N_A - N_D
+\end{equation}
+
+\capequation{Ley de acción de masas}
+\vspace{10pt} En cualquier SC, sea intrínseco o extrínseco, se cumple:
+\begin{equation}
+\boxed{
+    n_0 p_0 = n_i^2
+}
+\end{equation}
+
+\capequation{Hipótesis de cuasi-neutralidad}
+\vspace{4pt}
+\begin{itemize}
+    \item Material tipo N: con $N_D (x) \gg n_i$, y $N_A \to 0$
+    \begin{equation}
+        n_0(x) \approx N_D(x) \qquad [\text{cm}^{-3}]
+    \end{equation}
+    \item Material tipo P: con $N_A (x) \gg n_i$, y $N_D \to 0$
+    \begin{equation}
+        p_0(x) \approx N_A(x) \qquad [\text{cm}^{-3}]
+    \end{equation}
+\end{itemize}
+
+\textit{*Nota: En esta materia se asume que algo es infinitamente mayor cuando es 100 veces mayor.}
+
+\capequation{Campo eléctrico interno por gradiente de dopaje}
+\vspace{6pt} En equilibrio, para material tipo N no compensado, donores totalmente ionizados y $n_0(x)\approx N_D(x)$:
+\begin{equation}
+    \boxed{
+        \mathcal{E}(x)=-V_{th}\frac{1}{N_D(x)}\frac{dN_D(x)}{dx}
+    }, \qquad V_{th}=\frac{kT}{q}
+\end{equation}
+\hspace{8pt} Resulta de $J_n=0$ y la relación de Einstein; $\mathcal{E}$ se expresa en V/cm si $x$ está en cm. Para $N_D(x)=N_{D0}\exp(-x/L)$:
+\begin{equation}
+    \mathcal{E}=+\frac{V_{th}}{L}\quad\text{(uniforme)},
+    \qquad [L]=\text{cm}.
+\end{equation}
+\hspace{8pt} El signo es positivo para este perfil decreciente; para $N_D=N_{D0}\exp(x/L)$ el campo uniforme es $-V_{th}/L$.
+
+% ============= 3.2 TRANSPORTE DE PORTADORES =================
+\subsection{Transporte de portadores}
+
+\capequation{Movilidad}
+\begin{equation}
+    \mu_n = \frac{q \,\tau_{n}}{m_n^*} \quad \land \quad \mu_p = \frac{q \,\tau_{p}}{m_p^*}
+\end{equation}
+
+\begin{itemize}
+    \item Si $m^*_{n} \ll m^*_{p}$ y $\tau_{n} \approx \tau_{p}$ $\quad \longrightarrow \quad$ $\mu_{n} n_{0} \gg \mu_{p} p_{0}$
+    \item Si $m^*_{p} \ll m^*_{n}$ y $\tau_{n} \approx \tau_{p}$ $\quad \longrightarrow \quad$ $\mu_{n} n_{0} \ll \mu_{p} p_{0}$.
+\end{itemize}
+
+\capequation{Conductividad}
+\vspace{10pt}
+Material no dopado: $n_{0} = p_{0} = n_{i}$ 
+\begin{equation}
+    \sigma = \frac{1}{\rho} = q\,n_i(\mu_n + \mu_p), \quad \left[\Omega^{-1}\text{cm}^{-1}\right]
+\end{equation}
+
+Material tipo N: $n_0 \gg p_0$
+\begin{equation}
+    \sigma = q(\mu_n n_0 + \cancel{\mu_p p_0}) = q\mu_n n_0 
+\end{equation}
+
+Material tipo P: $p_0 \gg n_0$
+\begin{equation}
+    \sigma = q(\cancel{\mu_n n_0} + \mu_p p_0) = q\mu_p p_0
+\end{equation}
+
+\capequation{Velocidad de arrastre \textit{(drift)}}
+\vspace{10pt} Si el campo eléctrico $\mathcal{E}$ es de valor bajo:
+\begin{align}
+    -&\cancel{q\,n}\,v_{an} = \cancel{q\,n}\,\mu_n \mathcal{E} \quad \longrightarrow \quad v_{an} = -\mu_n \mathcal{E}\\
+    &\cancel{q\,n}\,v_{ap} = \cancel{q\,n}\,\mu_p \mathcal{E} \quad \longrightarrow \quad v_{ap} = \mu_p \mathcal{E}
+\end{align}
+
+ahora cuando se tiene un campo muy intenso:
+\begin{equation}
+    v_a(\mathcal{E}) = \frac{\mp \mu \mathcal{E}}{\left[ 1 + \left( {\mu \mathcal{E}}/{v_{sat}} \right)^\zeta \right]^{1/\zeta}}
+\end{equation}
+\hspace{8pt} donde: 
+\begin{itemize}
+    \item el + y el $\zeta = 2$: para electrones ($e^-$)
+    \item el - y el $\zeta = 1$: para huecos ($h^+$)
+\end{itemize}
+
+\capequation{Densidad de corriente de arrastre de $e^-$}
+\vspace{10pt} Como $v_{an}$ es negativo, la expresion total es positiva
+\begin{equation}
+    \mathbf{J}_{an} = -q \, n(x) \, v_{an} = q \, n(x) \, \mu_{n} \, \mathbf{\mathcal{E}}
+    \label{eq:Jan}
+\end{equation}
+ \hspace{8pt} y $\mathbf{J}_{an}$ va en el mismo sentido que el campo electrico. 
+
+\capequation{Densidad de corriente de arrastre de $h^+$}
+\vspace{10pt} Como $v_{ap}$ es positivo, la expresion total es positiva
+\begin{equation}
+    \mathbf{J}_{ap} = q \, p(x) \, v_{ap} =  q \, p(x) \, \mu_{p} \, \mathbf{\mathcal{E}}
+    \label{eq:Jap}
+\end{equation}
+\hspace{8pt} y $\mathbf{J}_{ap}$ va en el mismo sentido que el campo electrico. 
+
+\capequation{Densidad de corriente de arrastre total}
+\vspace{10pt} Sumando los efectos de \eqref{eq:Jan} y \eqref{eq:Jap}:
+\begin{equation}
+    \boxed{
+    \mathbf{J}_a = \mathbf{J}_{an} + \mathbf{J}_{ap} = q\left[\mu_n n(x) + \mu_p p(x)\right]\mathbf{\mathcal{E}} = \sigma \mathbf{\mathcal{E}}
+    }
+\end{equation}
+
+\capequation{Coeficiente de difusión}
+\vspace{10pt} Relación de Einstein:
+\begin{equation}
+    D_n = \frac{\mu_n\,kT}{q} = \mu_n V_{th} 
+\end{equation}
+\begin{equation}
+    D_p = \frac{\mu_p\,kT}{q} = \mu_p V_{th} 
+\end{equation}
+
+\capequation{Densidad de corriente de difusión de $e^-$}
+\begin{equation}
+    \mathbf{J}_{dn} = q D_n \frac{dn(x)}{dx}
+    \label{eq:Jdn}
+\end{equation}
+
+\capequation{Densidad de corriente de difusión de $h^+$}
+\begin{equation}
+    \mathbf{J}_{dp} = -q D_p \frac{dp(x)}{dx}
+    \label{eq:Jdp}
+\end{equation}
+
+\capequation{Densidad de corriente de difusión total}
+\vspace{10pt} Sumando los efectos de \eqref{eq:Jdn} y \eqref{eq:Jdp}:
+\begin{equation}
+    \boxed{
+    \mathbf{J}_{d} = \mathbf{J}_{dn} + \mathbf{J}_{dp} = q \left[D_n \frac{dn(x)}{dx}-D_p \frac{dp(x)}{dx}\right]
+    }
+\end{equation}
+\hspace{8pt} 
+
+\capequation{Densidad de corriente en la BC}
+\vspace{10pt} Sumando los efectos de \eqref{eq:Jan} y \eqref{eq:Jdn}:
+\begin{equation}
+    \boxed{
+    \mathbf{J}_n = \mathbf{J}_{an} + \mathbf{J}_{dn} = q\left[\mu_n n(x) \mathcal{E} + D_n \frac{dn(x)}{dx} \right]
+    }
+    \label{eq:Jn}
+\end{equation}
+\hspace{8pt} En ETD: $\mathbf{J}_n = 0 \; \longrightarrow \; \mathbf{J}_{an} = - \mathbf{J}_{dn}$
+
+\capequation{Densidad de corriente en la BV}
+\vspace{10pt} Sumando los efectos de \eqref{eq:Jap} y \eqref{eq:Jdp}:
+\begin{equation}
+    \boxed{
+    \mathbf{J}_p = \mathbf{J}_{ap} + \mathbf{J}_{dp} = q\left[\mu_p p(x) \mathcal{E} - D_p \frac{dp(x)}{dx} \right]
+    }
+    \label{eq:Jp}
+\end{equation}
+\hspace{8pt} En ETD: $\mathbf{J}_p = 0 \; \longrightarrow \; \mathbf{J}_{ap} = - \mathbf{J}_{dp}$
+
+\capequation{Densidad de corriente total}
+\vspace{10pt} Sumando los efectos de \eqref{eq:Jn} y \eqref{eq:Jp}:
+\begin{equation}
+    \mathbf{J} = \mathbf{J}_n + \mathbf{J}_p = \sigma \mathcal{E} + q\left[D_n \frac{dn(x)}{dx} - D_p \frac{dp(x)}{dx} \right]
+\end{equation}
+\hspace{8pt} en ETD la corriente neta es nula, por lo cual se cumple: 
+\begin{equation}
+    \mathbf{J} = \mathbf{J}_n = \mathbf{J}_p = 0
+\end{equation}
+Donde cada una es nula por su cuenta, es decir que ETD no implica que $\mathbf{J_{n}} = - \mathbf{J_{p}}$
+
+\capequation{Densidad de corriente de saturación}
+\vspace{10pt} Si la velocidad de arrastre supera a la de saturación:
+\begin{equation}
+    \mathbf{J}_{sat} = q \, n_0 \, \mathbf{v}_{sat}
+\end{equation}
+
+\capequation{Potencial electrostático}
+\vspace{10pt} La definición general es:
+\begin{equation}
+    \phi = -\frac{1}{q}(E_{Fi} - E_F)
+    \label{eq:potencial-electrostatico}
+\end{equation}
+\hspace{8pt} eligiendo como referencia de $\phi = 0$, el caso en el que el 
+
+SC es intrínseco y por lo tanto $E_F = E_{Fi}$ resultando en:
+\begin{itemize}
+    \item Material tipo N:
+    \begin{equation}
+        \phi_N(x) = V_{th} \ln \left[ \frac{n_0(x)}{n_i}\right]
+    \end{equation}
+    \item Material tipo P:
+    \begin{equation}
+        \phi_P(x) = -V_{th} \ln \left[\frac{p_0(x)}{n_i}\right]
+    \end{equation}
+\end{itemize}
+
+\capequation{Tensión de saturación}
+\vspace{10pt} Reescribiendo la eq. \eqref{eq:potencial-electrostatico} con $E_F = E_c$
+\begin{equation}
+    \phi_{sat} = -\frac{1}{q}\left(\frac{E_{g}}{2} - E_g\right) = \frac{E_g}{2q}
+\end{equation}
+\hspace{8pt} en tipo P es el mismo resultado con el signo cambiado.
+
+\capequation{Ecuación de Poisson}
+\vspace{10pt} En ionización completa, los $h^+$ son despreciables
+\begin{equation}
+    \nabla E(x) = \frac{\rho(x)}{\varepsilon_s} = \frac{q\big[N_D(x) - n(x)\big]}{\varepsilon_s}
+\end{equation}
+
+
+% ============= 3.3 SC FUERA DE EQUILIBRIO =================
+\subsection{Semiconductor fuera de equilibrio}
+
+\subsubsection{Generación y Recombinación}
+\capequation{Igualdad de tasas de generación de pares}
+\begin{equation}
+    G_n = G_p 
+\end{equation}
+\begin{itemize}
+    \item $G_n$: tasa de generación total de $e^-$
+    \item $G_p$: tasa de generación total de $h^+$
+\end{itemize}
+
+\capequation{Igualdad de tasas de recombinación de pares}
+\begin{equation}
+    R_n = R_p 
+\end{equation} 
+\begin{itemize}
+    \item $R_n$: tasa de recombinación total de $e^-$
+    \item $R_p$: tasa de recombinación total de $h^+$
+\end{itemize}
+
+\capequation{Condición fundamental de ETD}
+\vspace{10pt} No hay exceso.
+\begin{equation}
+    G_{n0} = G_{p0} = R_{n0} = R_{p0}
+\end{equation} 
+\hspace{8pt}*El subíndice "$0$" indica que se está en ETD.
+
+\capequation{Tasas totales fuera de equilibrio}
+\begin{equation}
+    G_n = G_{n0} + g'_n
+\end{equation}
+\begin{equation}
+    G_p = G_{p0} + g'_p
+\end{equation}
+\begin{equation}
+    R_n = R_{n0} + R'_n
+\end{equation}
+\begin{equation}
+    R_p = R_{p0} + R'_p
+\end{equation}
+\begin{itemize}
+    \item $G_{n0}, G_{p0}$: tasas de generación térmica en ETD
+    \item $g'_n, g'_p$: tasas de generación en exceso
+    \item $R_{n0}, R_{p0}$: tasas de recombinación térmica en ETD
+    \item $R'_n, R'_p$: tasas de recombinación en exceso
+\end{itemize}
+
+\capequation{Tasa de generación en ETD}
+\begin{equation}
+    G_{n0} = \frac{n_0}{\tau_{n0}}
+\end{equation}
+
+\capequation{Tasa de recombinación en ETD}
+\begin{equation}
+    R_{n0} = \frac{p_0}{\tau_{p0}}
+\end{equation}
+
+\capequation{Concentración de portadores totales}
+\begin{equation}
+    \boxed{
+    n(t) = n_0 + \delta n(t) 
+    }
+\end{equation}
+\begin{itemize}
+    \item $\delta n(t)$: concentración de $e^-$ en exceso
+\end{itemize}
+
+\begin{equation}
+    \boxed{
+    p(t) = p_0 + \delta p(t)
+    }
+\end{equation}
+\begin{itemize}
+    \item $\delta p(t)$: concentración de $h^+$ en exceso 
+\end{itemize}
+
+\capequation{Tasas de generación en exceso (banda a banda)}
+\begin{equation}
+    g'_n = g'_p 
+\end{equation}
+\begin{itemize}
+    \item $g'_n$: tasa de generación de electrones en exceso
+    \item $g'_p$: tasa de generación de huecos en exceso
+\end{itemize}
+
+\capequation{Tasas de recombinación en exceso (banda a banda)}
+\begin{equation}
+    R'_n = R'_p 
+\end{equation}
+\begin{itemize}
+    \item $R'_n$: tasa de recombinación de electrones en exceso
+    \item $R'_p$: tasa de recombinación de huecos en exceso
+\end{itemize}
+
+\capequation{Condición de Bajo Nivel de Inyección (CBNI)}
+\vspace{10pt} La \textit{Condición de Bajo Nivel de Inyección} establece: 
+\begin{equation}
+    \delta n = \delta p \ll n_0 \quad \text{(tipo N)}
+\end{equation}
+\begin{equation}
+    \delta n = \delta p \ll p_0 \quad \text{(tipo P)}
+\end{equation}
+
+\capequation{Tasa de recombinación en exceso bajo CBNI}
+\vspace{10pt} Bajo la condición CBNI se obtiene:
+\begin{equation}
+    R'_n = R'_p = \frac{\delta p}{\tau_{p0}} \quad \text{(tipo N)}
+\end{equation}
+\begin{equation}
+    R'_p = R'_n = \frac{\delta n}{\tau_{n0}} \quad \text{(tipo P)}
+\end{equation}
+\begin{itemize}
+    \item $\tau_{p0}$: tiempo de vida de los $h^+$ minoritarios 
+    \item $\tau_{n0}$: tiempo de vida de los $e^-$ minoritarios
+\end{itemize}
+
+\capequation{Tasa de ingreso de fotones}
+\vspace{10pt} La cantidad de fotones que entran por segundo es:
+\begin{equation}
+    N_{\text{fotón}} = \frac{P_{\text{abs}}}{E_{\text{fotón}}} \qquad [\text{s$^{-1}$}]
+\end{equation}
+
+\capequation{Tasa de generación volumétrica de portadores}
+\begin{equation}
+    g' =  \frac{N_{\text{fotón}}}{\text{volumen}} 
+\end{equation}
+
+\capequation{Evolución temporal del exceso (Decaimiento)}
+\begin{equation}
+    \delta p = \delta p(0) \exp\left(-\frac{t}{\tau_{p0}}\right)
+\end{equation}
+
+\capequation{Relación del tiempo de vida con parámetros físicos}
+\begin{equation}
+    \tau_{n0} = \frac{1}{\alpha_r p_0}
+    \label{tn0}
+\end{equation}
+\begin{equation}
+    \tau_{p0} = \frac{1}{\alpha_r n_0}
+    \label{tp0}
+\end{equation}
+\begin{itemize}
+    \item $\alpha_r$: constante de recombinación
+\end{itemize}
+
+\capequation{Tiempo de vida de portadores mayoritarios}
+\vspace{10pt} A partir de las ec. \eqref{tn0} y \eqref{tp0}
+\begin{equation}
+    \boxed{
+        \tau_{n0} = \frac{n_0}{p_0}\tau_{p0}
+    }
+\end{equation}
+
+\capequation{Ecuaciones generales de continuidad}
+\vspace{5pt}
+\begin{itemize}
+    \item Para huecos (p):
+    \begin{equation}
+        \frac{\partial p}{\partial t} = -\frac{\partial F_p^+(x)}{\partial x} + g_p - \frac{p}{\tau_{pt}}
+    \end{equation}
+    \item Para electrones (n):
+    \begin{equation}
+        \frac{\partial n}{\partial t} = -\frac{\partial F_n^-(x)}{\partial x} + g_n - \frac{n}{\tau_{nt}}
+    \end{equation}
+\end{itemize}
+\begin{itemize}
+    \item $F_p^+(x)$: flujo de huecos en dirección +x 
+    \item $F_n^+(x)$: flujo de electrones en dirección +x
+    \item $g_p, g_n$: tasas de generación totales
+    \item $\tau_{pt}, \tau_{nt}$: tiempos de vida totales
+\end{itemize}
+
+% ============ Transporte Ambipolar ==============
+\subsubsection{Transporte Ambipolar}
+
+\capequation{Coeficiente de difusión ambipolar}
+\begin{equation}
+    D' = \frac{D_n D_p (p + n)}{D_n n + D_p p}
+    \label{eq:D_ambipolar}
+\end{equation}
+\begin{itemize}
+    \item $n \gg p$: \quad \(D' \simeq D_p\)
+    \item $p \gg n$: \quad \(D' \simeq D_n\)
+\end{itemize}
+
+\capequation{Movilidad ambipolar}
+\begin{equation}
+    \mu' = \frac{\mu_n \mu_p (p - n)}{\mu_n n + \mu_p p}
+    \label{eq:mu_ambipolar}
+\end{equation}
+\begin{itemize}
+    \item $n \gg p$: \quad \(\mu' \simeq -\mu_p\)
+    \item $p \gg n$: \quad \(\mu' \simeq \mu_n\)
+\end{itemize}
+
+\capequation{Ec. de continuidad para $e^-$ minoritarios (tipo P)}
+\begin{equation}
+    D_n \frac{\partial^2 \delta n}{\partial x^2} + \mu_n \mathcal{E} \frac{\partial \delta n}{\partial x} + g' - \frac{\delta n}{\tau_{n0}} = \frac{\partial \delta n}{\partial t}
+    \label{ec:diferencial_Dn}
+\end{equation}
+
+\capequation{Ec. de continuidad para $h^+$ minoritarios (tipo N)}
+\begin{equation}
+    D_p \frac{\partial^2 \delta p}{\partial x^2} - \mu_p \mathcal{E} \frac{\partial \delta p}{\partial x} + g' - \frac{\delta p}{\tau_{p0}} = \frac{\partial \delta p}{\partial t}
+    \label{ec:diferencial_Dp}
+\end{equation}
+
+\capequation{Ecuación de Transporte Ambipolar}
+\begin{equation}
+    \boxed{
+    D' \frac{\partial^2 \delta n}{\partial x^2} + \mu' \mathcal{E} \frac{\partial \delta n}{\partial x} + g' - R' = \frac{\partial \delta n}{\partial t}
+    }
+    \label{eq:transporte_ambipolar}
+\end{equation}
+\hspace{8pt}\textit{*Nota:} también se puede utilizar $g - R$; sin primar.
+
+\capequation{Exceso de portadores en estado estacionario}
+\vspace{10pt} Si ${d(\delta n)}/{dt} = {d(\delta p)}/{dt} = 0$:
+\begin{equation}
+    \boxed{
+    \delta n = \delta p = g' \tau_{n0} = g' \tau_{p0}
+    }
+\end{equation}
+\hspace{8pt} Generación = recombinación.
+
+\capequation{Conductividad}
+\vspace{-4pt}
+\begin{equation}
+    \sigma = \sigma_0 + \Delta\sigma = q(\mu_n n_0 + \mu_p p_0) + q(\mu_n \delta n + \mu_p \delta p)
+\end{equation}
+\hspace{8pt} Con cuasi-neutralidad ($\delta n = \delta p$):
+\begin{equation}
+    \boxed{
+    \Delta\sigma = q(\mu_n + \mu_p) \tau_{p0} g' = q(\mu_n + \mu_p) \tau_{n0} g'
+    }
+\end{equation}
+
+\capequation{Conductividad dependiente del tiempo}
+\vspace{10pt} Con cuasi-neutralidad ($\delta n = \delta p$):
+\begin{equation}
+    \sigma(t) = q\left[ \mu_n n_0 + \mu_p p_0 + \delta n(t)(\mu_n + \mu_p) \right]
+\end{equation}
+
+\capequation{Variación temporal del exceso (sin campo eléctrico)}
+\begin{equation}
+    \frac{d[\delta n(t)]}{dt} = g'(t) - \frac{\delta n(t)}{\tau_{n0}}
+\end{equation}
+\begin{equation}
+    \frac{d[\delta p(t)]}{dt} = g'(t) - \frac{\delta p(t)}{\tau_{p0}}
+\end{equation}
+\hspace{8pt} Con $\delta n = \delta p$:
+\begin{equation*}
+    \delta p (t) = 
+    \begin{cases}
+        g' \tau_{p0} \left[1 - \exp\left(-\dfrac{t}{\tau_{p0}}\right)\right] & 0 \leq t \leq t_0 \\[8pt]
+        \delta p(t_0) \exp\left[-\dfrac{t - t_0}{\tau_{p0}}\right] & t_0 < t
+    \end{cases}
+\end{equation*}
+
+\capequation{Conductividad en función del tiempo}
+\begin{equation*}
+    \sigma (t) = 
+    \begin{cases}
+        \sigma_0 + \Delta \sigma (t_0)\left[1 - \exp\left(-\dfrac{t}{\tau_{p0}}\right)\right] & 0 \leq t \leq t_0 \\[8pt]
+        \sigma_0 + \Delta \sigma (t_0) \exp\left[-\dfrac{t - t_0}{\tau_{p0}}\right] & t_0 < t
+    \end{cases}
+\end{equation*}
+
+\capequation{Longitud de difusión de minoritarios}
+\begin{itemize}
+    \item Material tipo P: \quad \(L_n = \sqrt{D_n \tau_{n0}}\)
+    \item Material tipo N: \quad \(L_p = \sqrt{D_p \tau_{p0}}\)
+\end{itemize}
+
+\capequation{Concentración de minoritarios en función de la posición}
+\begin{equation}
+    n(x) = \frac{n_i^2}{N_A} + \delta n(0) \exp\left(-\frac{x}{L_n}\right)
+\end{equation}
+\begin{equation}
+    p(x) = \frac{n_i^2}{N_D} + \delta p(0) \exp\left(-\frac{x}{L_p}\right)
+\end{equation}
+
+\capequation{Condición de recombinación superficial}
+\vspace{6pt} Para una superficie en $x=0$, con velocidad de recombinación $S_r$:
+\begin{equation}
+    -D_p\left.\frac{d\delta p}{dx}\right|_{x=0}
+    =-S_r\,\delta p(0)
+\end{equation}
+\hspace{8pt} Aquí $D_p$ está en cm$^2$/s y $S_r$ en cm/s. Si $S_r=0$, $d\delta p/dx|_0=0$ (superficie pasivada); si $S_r\to\infty$, $\delta p(0)\to0$ (sumidero ideal).
+
+\subsubsection{Cuasi-niveles de Fermi}
+\capequation{Posición del cuasi-nivel de Fermi}
+\begin{itemize}
+    \item Material Tipo N en equilibrio:
+    \vspace{-10pt}
+    \begin{equation}
+         E_{F} - E_{Fi} = kT \ln{\left( \frac{n_0}{n_i}\right)}
+    \end{equation}
+    \item Material Tipo P en equilibrio:
+    \vspace{-10pt}
+    \begin{equation}
+        E_{F} - E_{Fi} = -kT \ln{\left( \frac{p_0}{n_i}\right)}
+    \end{equation}
+\end{itemize}
+
+\begin{itemize}
+    \item Material Tipo N:
+    \vspace{-10pt}
+    \begin{equation}
+         E_{Fn} - E_{Fi} = kT \ln{\left( \frac{n}{n_i}\right)}
+    \end{equation}
+    \item Material Tipo P:
+    \vspace{-10pt}
+    \begin{equation}
+        E_{Fp} - E_{Fi} = -kT \ln{\left( \frac{p}{n_i}\right)}
+    \end{equation}
+\end{itemize}
+\hspace{8pt} relacionando los 4 casos:
+\begin{equation}
+    E_{Fn} - E_{F_i} = (E_{Fn} - E_F) - (E_F - E_{Fi})
+\end{equation}
+\begin{equation}
+    E_{Fp} - E_{F_i} = (E_{Fp} - E_F) - (E_F - E_{Fi})
+\end{equation}
+
+\subsubsection{Recombinación SRH}
+\capequation{Tiempo de vida de portadores}
+\begin{itemize}
+    \item Tiempo de vida de electrones:
+    \begin{equation}
+        \tau_{n0} = \frac{1}{N_t \,\sigma_n \,v_{th}}
+    \end{equation}
+    \item Tiempo de vida de portadores:
+    \begin{equation}
+        \tau_{p0} = \frac{1}{N_t \,\sigma_p \,v_{th}}
+    \end{equation}
+\end{itemize}
+\begin{itemize}
+    \item $N_t$: densidad de trampas uniforme [cm$^{-3}$]
+    \item $\sigma_{n,p}$: sección eficaz de captura [cm$^{2}$]
+    \item $v_{th}$: velocidad térmica [cm/s]
+\end{itemize}
+
+\hline
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
